@@ -205,7 +205,15 @@ export const RouteShieldProvider: React.FC<{ children: React.ReactNode }> = ({ c
         if (!cancelled) setIsLoading(false);
 
         const proto = window.location.protocol === 'https:' ? 'wss' : 'ws';
-        const ws = new WebSocket(`${proto}://${window.location.host}/ws/hazards`);
+        const isLocal =
+          window.location.hostname === 'localhost' ||
+          window.location.hostname === '127.0.0.1';
+        const wsUrl =
+          import.meta.env.VITE_WS_URL ||
+          (isLocal
+            ? `${proto}://${window.location.host}/ws/hazards`
+            : 'wss://routeshield-dquw.onrender.com/ws/hazards');
+        const ws = new WebSocket(wsUrl);
         wsRef.current = ws;
 
         ws.onopen = () => {
