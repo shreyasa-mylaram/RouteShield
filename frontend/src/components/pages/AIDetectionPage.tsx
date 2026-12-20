@@ -11,12 +11,12 @@ import {
   Upload,
   Video,
 } from 'lucide-react';
-import { useRoadGuard } from '../../context/RoadGuardContext';
+import { useRouteShield } from '../../context/RouteShieldContext';
 import { HAZARD_META, HAZARD_TYPES } from '../../lib/constants';
 import { DetectionItem, DetectionResponse } from '../../types/hazard';
 
 export const AIDetectionPage: React.FC = () => {
-  const { health, notify } = useRoadGuard();
+  const { health, notify } = useRouteShield();
 
   const [mode, setMode] = useState<'upload' | 'camera'>('upload');
   const [file, setFile] = useState<File | null>(null);

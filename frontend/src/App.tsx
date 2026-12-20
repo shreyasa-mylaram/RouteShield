@@ -7,10 +7,10 @@ import { AdminLoginPage } from './components/pages/AdminLoginPage';
 import { ReportHazardPage } from './components/pages/ReportHazardPage';
 import { RoadHazardMapPage } from './components/pages/RoadHazardMapPage';
 import { UserLoginPage } from './components/pages/UserLoginPage';
-import { RoadGuardProvider, useRoadGuard } from './context/RoadGuardContext';
+import { RouteShieldProvider, useRouteShield } from './context/RouteShieldContext';
 
 const ActivePage: React.FC = () => {
-  const { page, adminToken } = useRoadGuard();
+  const { page, adminToken } = useRouteShield();
 
   switch (page) {
     case 'detect':
@@ -28,7 +28,7 @@ const ActivePage: React.FC = () => {
 };
 
 const ToastContainer: React.FC = () => {
-  const { toasts, dismissToast } = useRoadGuard();
+  const { toasts, dismissToast } = useRouteShield();
   if (toasts.length === 0) return null;
 
   const toneMap = {
@@ -61,7 +61,7 @@ const ToastContainer: React.FC = () => {
 };
 
 export const App: React.FC = () => (
-  <RoadGuardProvider>
+  <RouteShieldProvider>
     <div className="min-h-screen bg-[#FFF1F5] text-[#193B56] flex flex-col">
       <Navbar />
       <main className="flex-1 mx-auto w-full max-w-7xl px-4 py-5 sm:px-6">
@@ -69,7 +69,7 @@ export const App: React.FC = () => (
       </main>
       <ToastContainer />
     </div>
-  </RoadGuardProvider>
+  </RouteShieldProvider>
 );
 
 export default App;

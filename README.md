@@ -1,4 +1,4 @@
-# RoadGuard AI — Real-Time Road Hazard Detection & Community Alert Platform
+# RouteShield — Real-Time Road Hazard Detection & Community Alert Platform
 
 Full-stack road safety platform built with **React + TypeScript + Tailwind CSS + Leaflet/OpenStreetMap** on the frontend and **Python + FastAPI + WebSockets + SQLite** on the backend, with a pluggable **YOLO11n** detection interface and Firebase Firestore/Storage adapter stub.
 
@@ -19,7 +19,7 @@ Full-stack road safety platform built with **React + TypeScript + Tailwind CSS +
 ## Architecture
 
 ```
-roadguard-ai/
+RouteShield-ai/
 ├── backend/
 │   ├── app/
 │   │   ├── main.py              # FastAPI REST + WebSocket server
@@ -28,7 +28,7 @@ roadguard-ai/
 │   │   ├── detector.py          # BaseHazardDetector, YOLO11nHazardDetector & MockHazardDetector
 │   │   └── firebase_adapter.py  # Optional Firebase Firestore/Storage stub
 │   ├── uploads/                 # Stored evidence images
-│   ├── weights/                 # Place custom `roadguard_yolo11n.pt` here
+│   ├── weights/                 # Place custom `RouteShield_yolo11n.pt` here
 │   └── requirements.txt
 └── frontend/
     ├── src/
@@ -43,7 +43,7 @@ roadguard-ai/
     │   │       ├── ReportHazardView.tsx
     │   │       ├── DriverAlertsView.tsx
     │   │       └── AdminDashboardView.tsx
-    │   ├── context/RoadGuardContext.tsx
+    │   ├── context/RouteShieldContext.tsx
     │   ├── lib/ (constants.ts, geo.ts, mockData.ts)
     │   └── types/hazard.ts
     └── package.json
@@ -78,7 +78,7 @@ Open **http://localhost:5173** in your browser. Vite proxies `/api`, `/uploads`,
 ```powershell
 pip install ultralytics
 # Copy your trained weights to:
-#   backend/weights/roadguard_yolo11n.pt
+#   backend/weights/RouteShield_yolo11n.pt
 # Restart uvicorn — backend switches automatically to mode="yolo11n_live".
 ```
 

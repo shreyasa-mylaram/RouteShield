@@ -18,11 +18,11 @@ import {
   UserPublic,
 } from '../types/hazard';
 
-const ADMIN_TOKEN_KEY = 'roadguard_admin_token_v2';
-const ADMIN_USER_KEY = 'roadguard_admin_user_v2';
-const USER_TOKEN_KEY = 'roadguard_user_token_v1';
+const ADMIN_TOKEN_KEY = 'RouteShield_admin_token_v2';
+const ADMIN_USER_KEY = 'RouteShield_admin_user_v2';
+const USER_TOKEN_KEY = 'RouteShield_user_token_v1';
 
-interface RoadGuardContextValue {
+interface RouteShieldContextValue {
   page: PageRoute;
   setPage: (p: PageRoute) => void;
 
@@ -71,9 +71,9 @@ interface RoadGuardContextValue {
   dismissToast: (id: string) => void;
 }
 
-const RoadGuardContext = createContext<RoadGuardContextValue | null>(null);
+const RouteShieldContext = createContext<RouteShieldContextValue | null>(null);
 
-export const RoadGuardProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+export const RouteShieldProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [page, setPage] = useState<PageRoute>('map');
   const [reports, setReports] = useState<HazardReport[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -469,7 +469,7 @@ export const RoadGuardProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   );
 
   return (
-    <RoadGuardContext.Provider
+    <RouteShieldContext.Provider
       value={{
         page,
         setPage,
@@ -504,12 +504,12 @@ export const RoadGuardProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       }}
     >
       {children}
-    </RoadGuardContext.Provider>
+    </RouteShieldContext.Provider>
   );
 };
 
-export function useRoadGuard(): RoadGuardContextValue {
-  const ctx = useContext(RoadGuardContext);
-  if (!ctx) throw new Error('useRoadGuard must be used inside RoadGuardProvider');
+export function useRouteShield(): RouteShieldContextValue {
+  const ctx = useContext(RouteShieldContext);
+  if (!ctx) throw new Error('useRouteShield must be used inside RouteShieldProvider');
   return ctx;
 }

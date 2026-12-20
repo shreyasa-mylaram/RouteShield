@@ -10,7 +10,7 @@ import {
   Trash2,
   XCircle,
 } from 'lucide-react';
-import { useRoadGuard } from '../../context/RoadGuardContext';
+import { useRouteShield } from '../../context/RouteShieldContext';
 import { HAZARD_META, HAZARD_TYPES, STATUS_META } from '../../lib/constants';
 import { formatCoords, haversineMeters } from '../../lib/geo';
 import { HazardReport, HazardType, ReportStatus } from '../../types/hazard';
@@ -28,7 +28,7 @@ export const AdminDashboardPage: React.FC = () => {
     updateReportStatus,
     deleteReport,
     notify,
-  } = useRoadGuard();
+  } = useRouteShield();
 
   const [statusFilter, setStatusFilter] = useState<'all' | ReportStatus>('all');
   const [categoryFilter, setCategoryFilter] = useState<'all' | HazardType>('all');

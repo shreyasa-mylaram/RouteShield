@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Camera, Map, Menu, MessageSquarePlus, Shield, User, X } from 'lucide-react';
-import { useRoadGuard } from '../context/RoadGuardContext';
+import { useRouteShield } from '../context/RouteShieldContext';
 import { PageRoute } from '../types/hazard';
 
 const NAV_ITEMS: Array<{
@@ -31,7 +31,7 @@ const NAV_ITEMS: Array<{
 
 export const Navbar: React.FC = () => {
   const { page, setPage, wsConnected, backendOnline, adminToken, adminUsername, currentUser } =
-    useRoadGuard();
+    useRouteShield();
   const [open, setOpen] = useState(false);
 
   const handleGo = (id: PageRoute) => {
@@ -53,7 +53,7 @@ export const Navbar: React.FC = () => {
           </div>
           <div className="text-left leading-tight">
             <div className="text-sm font-bold tracking-wide text-white">
-              RoadGuard <span className="text-[#F8BBD0]">AI</span>
+              Route<span className="text-[#F8BBD0]">Shield</span>
             </div>
             <div className="text-[10.5px] text-white">Smart Road Safety</div>
           </div>

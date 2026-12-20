@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { LogIn, LogOut, ShieldCheck, User, UserPlus } from 'lucide-react';
-import { useRoadGuard } from '../../context/RoadGuardContext';
+import { useRouteShield } from '../../context/RouteShieldContext';
 
 export const UserLoginPage: React.FC = () => {
   const {
@@ -11,7 +11,7 @@ export const UserLoginPage: React.FC = () => {
     loginAdmin,
     setPage,
     notify,
-  } = useRoadGuard();
+  } = useRouteShield();
 
   const [mode, setMode] = useState<'login' | 'register' | 'admin'>('login');
   const [name, setName] = useState('');

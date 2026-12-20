@@ -10,7 +10,7 @@ import {
   Square,
   Sun,
 } from 'lucide-react';
-import { useRoadGuard } from '../../context/RoadGuardContext';
+import { useRouteShield } from '../../context/RouteShieldContext';
 import { HAZARD_META, HAZARD_TYPES, STATUS_META } from '../../lib/constants';
 import {
   formatCoords,
@@ -35,7 +35,7 @@ export const RoadHazardMapPage: React.FC = () => {
     requestGps,
     setPage,
     backendOnline,
-  } = useRoadGuard();
+  } = useRouteShield();
 
   const [warningRadius, setWarningRadius] = useState(500);
   const [focusId, setFocusId] = useState<string | null>(null);

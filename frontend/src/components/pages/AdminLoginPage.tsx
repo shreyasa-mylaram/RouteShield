@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { Lock, LogIn, ShieldCheck } from 'lucide-react';
-import { useRoadGuard } from '../../context/RoadGuardContext';
+import { useRouteShield } from '../../context/RouteShieldContext';
 
 export const AdminLoginPage: React.FC = () => {
-  const { loginAdmin, notify } = useRoadGuard();
+  const { loginAdmin, notify } = useRouteShield();
   const [username, setUsername] = useState('admin');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -79,9 +79,9 @@ export const AdminLoginPage: React.FC = () => {
           <Lock className="h-3.5 w-3.5 text-[#00D9FF] shrink-0 mt-0.5" />
           <span>
             Default local credentials: <code className="text-slate-200">admin</code> /{' '}
-            <code className="text-slate-200">roadguard123</code> (configurable via{' '}
-            <code className="text-slate-300">ROADGUARD_ADMIN_USERNAME</code> and{' '}
-            <code className="text-slate-300">ROADGUARD_ADMIN_PASSWORD</code>).
+            <code className="text-slate-200">RouteShield123</code> (configurable via{' '}
+            <code className="text-slate-300">RouteShield_ADMIN_USERNAME</code> and{' '}
+            <code className="text-slate-300">RouteShield_ADMIN_PASSWORD</code>).
           </span>
         </div>
       </div>

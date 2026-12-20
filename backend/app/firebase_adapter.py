@@ -2,7 +2,7 @@
 Optional Firebase Firestore & Storage integration guide / adapter stub.
 
 Set `FIREBASE_CREDENTIALS_PATH` and `FIREBASE_STORAGE_BUCKET` in your environment
-and install `firebase-admin` to switch RoadGuard AI from local SQLite storage to
+and install `firebase-admin` to switch RouteShield from local SQLite storage to
 Firebase Firestore + Firebase Storage in production.
 """
 

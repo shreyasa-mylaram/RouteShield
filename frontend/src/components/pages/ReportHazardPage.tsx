@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { CheckCircle2, Crosshair, MapPin, Send, Upload, X } from 'lucide-react';
-import { useRoadGuard } from '../../context/RoadGuardContext';
+import { useRouteShield } from '../../context/RouteShieldContext';
 import { HAZARD_META, HAZARD_TYPES } from '../../lib/constants';
 import { formatCoords } from '../../lib/geo';
 import { HazardReport, HazardType } from '../../types/hazard';
@@ -16,7 +16,7 @@ export const ReportHazardPage: React.FC = () => {
     submitReport,
     setPage,
     notify,
-  } = useRoadGuard();
+  } = useRouteShield();
 
   const [hazardType, setHazardType] = useState<HazardType>('fallen_tree');
   const [description, setDescription] = useState('');

@@ -80,13 +80,13 @@
   filter: saturate(0.95) brightness(1.02) contrast(0.98);
 }
 
-.roadguard-marker {
+.RouteShield-marker {
   background: transparent;
   border: none;
   transition: transform 0.2s ease;
 }
 
-.roadguard-marker:hover {
+.RouteShield-marker:hover {
   transform: scale(1.15);
 }
 

@@ -1,5 +1,5 @@
 """
-RoadGuard AI — SQLite Repository (Firebase Firestore adapter compatible).
+RouteShield — SQLite Repository (Firebase Firestore adapter compatible).
 
 Stores hazard reports persistently with real GPS coordinates, photo URLs,
 timestamps, descriptions, and admin review statuses.
@@ -28,7 +28,7 @@ from .models import (
     ReportStatus,
 )
 
-DB_PATH = Path(__file__).resolve().parent.parent / "roadguard.db"
+DB_PATH = Path(__file__).resolve().parent.parent / "RouteShield.db"
 
 
 def haversine_meters(lat1: float, lon1: float, lat2: float, lon2: float) -> float:

@@ -1,5 +1,5 @@
 """
-RoadGuard AI — Real YOLO Model Adapter.
+RouteShield — Real YOLO Model Adapter.
 
 Supported custom model classes ONLY:
   0: fallen_tree         -> Fallen Tree
@@ -7,8 +7,8 @@ Supported custom model classes ONLY:
   2: road_collapse       -> Road Collapse
   3: stone_rock_on_road  -> Stone
 
-When custom weights (`backend/weights/roadguard_yolo11n.pt` or
-`ROADGUARD_WEIGHTS_PATH`) or `ultralytics` are not available, this module
+When custom weights (`backend/weights/RouteShield_yolo11n.pt` or
+`RouteShield_WEIGHTS_PATH`) or `ultralytics` are not available, this module
 returns an honest `configured=False, status="not_configured", detections=[]`
 response. It NEVER fabricates fake AI predictions.
 """
@@ -32,7 +32,7 @@ CLASS_MAP: dict[int, HazardType] = {
     3: HazardType.STONE,
 }
 
-DEFAULT_WEIGHTS_PATH = Path(__file__).resolve().parent.parent / "weights" / "roadguard_yolo11n.pt"
+DEFAULT_WEIGHTS_PATH = Path(__file__).resolve().parent.parent / "weights" / "RouteShield_yolo11n.pt"
 
 
 class BaseHazardDetector(ABC):
@@ -49,7 +49,7 @@ class YOLO11nHazardDetector(BaseHazardDetector):
     """Runs real Ultralytics YOLO inference using custom trained weights."""
 
     configured = True
-    model_name = "Ultralytics YOLO (Custom RoadGuard Model)"
+    model_name = "Ultralytics YOLO (Custom RouteShield Model)"
 
     def __init__(self, weights_path: Path):
         from ultralytics import YOLO  # type: ignore
@@ -142,14 +142,14 @@ class UnconfiguredDetector(BaseHazardDetector):
 
 
 def build_detector() -> BaseHazardDetector:
-    env_path = os.environ.get("ROADGUARD_WEIGHTS_PATH")
+    env_path = os.environ.get("RouteShield_WEIGHTS_PATH")
     weights_path = Path(env_path) if env_path else DEFAULT_WEIGHTS_PATH
     if not weights_path.exists():
         return UnconfiguredDetector(
             weights_path,
             (
                 "Detection model is not configured. Place your trained YOLO weights at "
-                f"backend/weights/{weights_path.name} (or set ROADGUARD_WEIGHTS_PATH) and "
+                f"backend/weights/{weights_path.name} (or set RouteShield_WEIGHTS_PATH) and "
                 "install ultralytics, then restart the backend."
             ),
         )

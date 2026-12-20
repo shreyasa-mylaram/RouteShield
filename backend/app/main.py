@@ -56,15 +56,15 @@ from .models import (
 UPLOADS_DIR = Path(__file__).resolve().parent.parent / "uploads"
 UPLOADS_DIR.mkdir(parents=True, exist_ok=True)
 
-ADMIN_USERNAME = os.environ.get("ROADGUARD_ADMIN_USERNAME", "admin")
-ADMIN_PASSWORD = os.environ.get("ROADGUARD_ADMIN_PASSWORD", "roadguard123")
+ADMIN_USERNAME = os.environ.get("RouteShield_ADMIN_USERNAME", "admin")
+ADMIN_PASSWORD = os.environ.get("RouteShield_ADMIN_PASSWORD", "RouteShield123")
 
 # Separate in-memory sessions for Admin and regular Users
 _admin_sessions: Dict[str, str] = {}
 _user_sessions: Dict[str, str] = {}
 
 app = FastAPI(
-    title="RoadGuard AI API",
+    title="RouteShield API",
     version="2.0.0",
     description="Simple road hazard mapping, real YOLO detection, community reporting, and admin moderation backend.",
 )
@@ -137,7 +137,7 @@ def require_admin(authorization: Optional[str] = Header(default=None)) -> str:
 def health_check() -> dict:
     return {
         "status": "ok",
-        "service": "RoadGuard AI Backend",
+        "service": "RouteShield Backend",
         "detector_configured": detector.configured,
         "model_name": detector.model_name,
         "weights_found": detector.weights_path.exists(),

@@ -45,7 +45,7 @@ function createHazardIcon(report: HazardReport): L.DivIcon {
   const opacity = report.status === 'rejected' ? 0.45 : 1;
 
   return L.divIcon({
-    className: 'roadguard-marker',
+    className: 'RouteShield-marker',
     iconSize: [36, 36],
     iconAnchor: [18, 18],
     popupAnchor: [0, -18],
@@ -69,14 +69,14 @@ function createHazardIcon(report: HazardReport): L.DivIcon {
 }
 
 const userIcon = L.divIcon({
-  className: 'roadguard-marker',
+  className: 'RouteShield-marker',
   iconSize: [20, 20],
   iconAnchor: [10, 10],
   html: `<div style="width:16px;height:16px;border-radius:9999px;background:#00D9FF;border:3px solid #080D18;box-shadow:0 0 14px #00D9FF;"></div>`,
 });
 
 const pinIcon = L.divIcon({
-  className: 'roadguard-marker',
+  className: 'RouteShield-marker',
   iconSize: [34, 34],
   iconAnchor: [17, 32],
   html: `<div style="width:34px;height:34px;color:#00D9FF;filter:drop-shadow(0 4px 8px rgba(0,0,0,0.7));">
