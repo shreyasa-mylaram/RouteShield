@@ -69,7 +69,11 @@ npm install
 npm run dev
 ```
 
-Open **http://localhost:5173** in your browser. Vite proxies `/api`, `/uploads`, and `/ws` automatically to `http://localhost:8000`.
+Open these links to view our project :
+Frontend (Vercel): https://route-shield-flame.vercel.app/
+Backend (Render): https://routeshield-dquw.onrender.com
+Health check: https://routeshield-dquw.onrender.com/api/health
+API Docs: https://routeshield-dquw.onrender.com/docs
 
 > If the FastAPI backend is not running, the frontend automatically operates in **Simulated Local Mode** using `localStorage` + `BroadcastChannel` for live multi-tab synchronization.
 
