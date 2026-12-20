@@ -75,9 +75,15 @@ Backend (Render): https://routeshield-dquw.onrender.com
 Health check: https://routeshield-dquw.onrender.com/api/health
 API Docs: https://routeshield-dquw.onrender.com/docs
 
+
+### 3. Login Credentials for admin
+
+username : admin 
+password : RouteShield123
+
 > If the FastAPI backend is not running, the frontend automatically operates in **Simulated Local Mode** using `localStorage` + `BroadcastChannel` for live multi-tab synchronization.
 
-### 3. Plugging in Custom YOLO11n Weights Later
+### 4. Plugging in Custom YOLO11n Weights Later
 
 ```powershell
 pip install ultralytics
