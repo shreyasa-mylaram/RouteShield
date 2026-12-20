@@ -1,0 +1,18 @@
+# Dependencies & build artifacts
+node_modules/
+frontend/node_modules/
+frontend/dist/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Local database & uploaded evidence
+backend/roadguard.db
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Environment & OS files
+.env
+.DS_Store
+Thumbs.db

@@ -1,0 +1,10 @@
+fastapi==0.104.1
+uvicorn==0.24.0
+pydantic>=2.0.0
+python-multipart>=0.0.6
+opencv-python-headless>=4.8.0
+# Optional for custom YOLO11n inference when weights are available:
+# ultralytics>=8.3.0
+# Optional for Firebase Firestore & Storage integration:
+# firebase-admin>=6.5.0
+

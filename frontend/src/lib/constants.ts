@@ -1,0 +1,110 @@
+import { HazardType, ReportStatus } from '../types/hazard';
+
+export interface HazardMeta {
+  id: HazardType;
+  label: string;
+  color: string;
+  bgClass: string;
+  textClass: string;
+  borderClass: string;
+  description: string;
+  svgPath: string;
+}
+
+/**
+ * Strictly the 4 custom YOLO model classes.
+ */
+export const HAZARD_TYPES: HazardType[] = [
+  'fallen_tree',
+  'landslide',
+  'road_collapse',
+  'stone_rock_on_road',
+];
+
+export const HAZARD_META: Record<HazardType, HazardMeta> = {
+  fallen_tree: {
+    id: 'fallen_tree',
+    label: 'Fallen Tree',
+    color: '#F59E0B',
+    bgClass: 'bg-amber-500/15',
+    textClass: 'text-amber-300',
+    borderClass: 'border-amber-500/40',
+    description: 'Tree trunk or large branch blocking the road.',
+    svgPath:
+      '<path d="M12 2L7 10h3l-4 7h12l-4-7h3L12 2z" fill="currentColor" opacity="0.95"/><rect x="10.8" y="17" width="2.4" height="5" rx="0.6" fill="currentColor"/>',
+  },
+  landslide: {
+    id: 'landslide',
+    label: 'Landslide',
+    color: '#F97316',
+    bgClass: 'bg-orange-500/15',
+    textClass: 'text-orange-300',
+    borderClass: 'border-orange-500/40',
+    description: 'Mud, soil, or slope debris across the roadway.',
+    svgPath:
+      '<path d="M3 19L11 5l4 7 6 7H3z" fill="currentColor" opacity="0.9"/><circle cx="17.5" cy="9.5" r="1.7" fill="currentColor"/><circle cx="19.5" cy="13" r="1.3" fill="currentColor"/>',
+  },
+  road_collapse: {
+    id: 'road_collapse',
+    label: 'Road Collapse',
+    color: '#EF4444',
+    bgClass: 'bg-red-500/15',
+    textClass: 'text-red-300',
+    borderClass: 'border-red-500/40',
+    description: 'Subsided carriageway, cave-in, or structural failure.',
+    svgPath:
+      '<path d="M2 14h6l2.5 5 3-6 2.5 3H22v3H2v-5z" fill="currentColor"/><path d="M12 3L8 9h8l-4-6z" fill="currentColor" opacity="0.9"/>',
+  },
+  stone_rock_on_road: {
+    id: 'stone_rock_on_road',
+    label: 'Stone',
+    color: '#22D3EE',
+    bgClass: 'bg-cyan-500/15',
+    textClass: 'text-cyan-300',
+    borderClass: 'border-cyan-500/40',
+    description: 'Rocks, boulders, or fallen stones on the road.',
+    svgPath:
+      '<path d="M5 18l2-8 6-3 5 4 1 7H5z" fill="currentColor" opacity="0.92"/><circle cx="18.5" cy="17" r="2.2" fill="currentColor" opacity="0.85"/>',
+  },
+};
+
+export const REPORT_STATUSES: ReportStatus[] = [
+  'pending',
+  'under_review',
+  'verified',
+  'rejected',
+];
+
+export const STATUS_META: Record<
+  ReportStatus,
+  { label: string; bgClass: string; textClass: string; borderClass: string; dotColor: string }
+> = {
+  pending: {
+    label: 'Pending',
+    bgClass: 'bg-amber-500/15',
+    textClass: 'text-amber-300',
+    borderClass: 'border-amber-500/40',
+    dotColor: '#F59E0B',
+  },
+  under_review: {
+    label: 'Under Review',
+    bgClass: 'bg-blue-500/15',
+    textClass: 'text-blue-300',
+    borderClass: 'border-blue-500/40',
+    dotColor: '#3B82F6',
+  },
+  verified: {
+    label: 'Verified',
+    bgClass: 'bg-emerald-500/15',
+    textClass: 'text-emerald-300',
+    borderClass: 'border-emerald-500/40',
+    dotColor: '#10B981',
+  },
+  rejected: {
+    label: 'Rejected',
+    bgClass: 'bg-slate-500/15',
+    textClass: 'text-slate-400',
+    borderClass: 'border-slate-500/40',
+    dotColor: '#64748B',
+  },
+};
