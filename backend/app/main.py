@@ -313,7 +313,7 @@ async def remove_hazard(
 @app.post("/api/detect", response_model=DetectionResponse)
 async def detect_hazards(
     file: UploadFile = File(...),
-    conf_threshold: float = Form(0.35),
+    conf_threshold: float = Form(0.20),
 ) -> DetectionResponse:
     content = await file.read()
     if not content:
