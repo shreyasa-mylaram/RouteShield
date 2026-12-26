@@ -30,6 +30,7 @@ export const AIDetectionPage: React.FC = () => {
   const [cameraError, setCameraError] = useState<string | null>(null);
   const [autoScan, setAutoScan] = useState(true);
   const [unclassifiedAlert, setUnclassifiedAlert] = useState(false);
+  const [confThreshold, setConfThreshold] = useState(0.15);
 
   const imgRef = useRef<HTMLImageElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -100,6 +101,7 @@ export const AIDetectionPage: React.FC = () => {
     try {
       const fd = new FormData();
       fd.append('file', blob, filename);
+      fd.append('conf_threshold', String(confThreshold));
       const res = await fetch('/api/detect', { method: 'POST', body: fd });
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));
@@ -120,7 +122,7 @@ export const AIDetectionPage: React.FC = () => {
     } finally {
       setIsDetecting(false);
     }
-  }, []);
+  }, [confThreshold]);
 
   const captureAndDetect = useCallback(async () => {
     const video = videoRef.current;
@@ -401,6 +403,24 @@ export const AIDetectionPage: React.FC = () => {
                   {isDetecting ? 'Running Detection…' : 'Detect Hazard'}
                 </button>
               </div>
+            </div>
+
+            {/* Sensitivity / Confidence Threshold */}
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#F3C6D5] bg-[#FFF7F9] px-3.5 py-2 text-xs text-[#193B56]">
+              <label htmlFor="conf-slider" className="font-semibold">
+                Confidence threshold:{' '}
+                <span className="font-mono text-[#D96B91]">{Math.round(confThreshold * 100)}%</span>
+              </label>
+              <input
+                id="conf-slider"
+                type="range"
+                min={0.05}
+                max={0.8}
+                step={0.05}
+                value={confThreshold}
+                onChange={(e) => setConfThreshold(Number(e.target.value))}
+                className="w-44 accent-[#D96B91] cursor-pointer"
+              />
             </div>
 
             {/* Image Preview or Baby Pink Dropzone */}
