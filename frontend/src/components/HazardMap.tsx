@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
-import { Layers } from 'lucide-react';
+import { Layers, Radio } from 'lucide-react';
+import { useTheme } from '../context/ThemeContext';
 import { HAZARD_META, STATUS_META } from '../lib/constants';
 import { formatCoords, formatRelativeTime } from '../lib/geo';
 import { GeoPosition, HazardReport } from '../types/hazard';
@@ -39,29 +40,36 @@ function safeImageUrl(url: string | null): string | null {
   return null;
 }
 
-function createHazardIcon(report: HazardReport): L.DivIcon {
+function createHazardIcon(report: HazardReport, isDark: boolean): L.DivIcon {
   const meta = HAZARD_META[report.hazard_type];
   const st = STATUS_META[report.status];
   const opacity = report.status === 'rejected' ? 0.45 : 1;
+  const innerBg = isDark ? '#0E261D' : '#FFFFFF';
+  const dotBorder = isDark ? '#0B1D16' : '#FFFFFF';
 
   return L.divIcon({
     className: 'RouteShield-marker',
-    iconSize: [36, 36],
-    iconAnchor: [18, 18],
-    popupAnchor: [0, -18],
+    iconSize: [40, 40],
+    iconAnchor: [20, 20],
+    popupAnchor: [0, -20],
     html: `
-      <div style="position:relative;width:36px;height:36px;display:flex;align-items:center;justify-content:center;opacity:${opacity};">
+      <div style="position:relative;width:40px;height:40px;display:flex;align-items:center;justify-content:center;opacity:${opacity};">
         <div style="
-          width:32px;height:32px;border-radius:9999px;
-          background:#0D1626;border:2.5px solid ${meta.color};color:${meta.color};
+          position:absolute;inset:2px;border-radius:9999px;
+          background:${meta.color};opacity:0.18;
+        "></div>
+        <div style="
+          position:relative;width:32px;height:32px;border-radius:9999px;
+          background:${innerBg};border:2.5px solid ${meta.color};color:${meta.color};
           display:flex;align-items:center;justify-content:center;
-          box-shadow:0 4px 14px rgba(0,0,0,0.65);
+          box-shadow:0 6px 16px -3px rgba(11,45,32,0.35);
         ">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none">${meta.svgPath}</svg>
         </div>
         <span style="
-          position:absolute;right:1px;bottom:1px;width:10px;height:10px;
-          border-radius:9999px;border:2px solid #080D18;background:${st.dotColor};
+          position:absolute;right:2px;bottom:2px;width:11px;height:11px;
+          border-radius:9999px;border:2px solid ${dotBorder};background:${st.dotColor};
+          box-shadow:0 1px 3px rgba(0,0,0,0.35);
         "></span>
       </div>
     `,
@@ -70,21 +78,29 @@ function createHazardIcon(report: HazardReport): L.DivIcon {
 
 const userIcon = L.divIcon({
   className: 'RouteShield-marker',
-  iconSize: [20, 20],
-  iconAnchor: [10, 10],
-  html: `<div style="width:16px;height:16px;border-radius:9999px;background:#00D9FF;border:3px solid #080D18;box-shadow:0 0 14px #00D9FF;"></div>`,
+  iconSize: [26, 26],
+  iconAnchor: [13, 13],
+  html: `
+    <div style="position:relative;width:26px;height:26px;display:flex;align-items:center;justify-content:center;">
+      <div style="position:absolute;inset:0;border-radius:9999px;background:#107A4B;opacity:0.28;"></div>
+      <div style="width:14px;height:14px;border-radius:9999px;background:#107A4B;border:3px solid #FFFFFF;box-shadow:0 2px 10px rgba(16,122,75,0.65);"></div>
+    </div>
+  `,
 });
 
 const pinIcon = L.divIcon({
   className: 'RouteShield-marker',
-  iconSize: [34, 34],
-  iconAnchor: [17, 32],
-  html: `<div style="width:34px;height:34px;color:#00D9FF;filter:drop-shadow(0 4px 8px rgba(0,0,0,0.7));">
-    <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor">
+  iconSize: [36, 36],
+  iconAnchor: [18, 34],
+  html: `<div style="width:36px;height:36px;color:#107A4B;filter:drop-shadow(0 4px 10px rgba(11,45,32,0.45));">
+    <svg width="36" height="36" viewBox="0 0 24 24" fill="currentColor">
       <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/>
     </svg>
   </div>`,
 });
+
+const ECO_TOPO_TILES =
+  'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}';
 
 export const HazardMap: React.FC<HazardMapProps> = ({
   reports,
@@ -99,18 +115,21 @@ export const HazardMap: React.FC<HazardMapProps> = ({
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
+  const tileLayerRef = useRef<L.TileLayer | null>(null);
   const markersRef = useRef<L.LayerGroup | null>(null);
   const markerMapRef = useRef<Record<string, L.Marker>>({});
   const userLayerRef = useRef<L.LayerGroup | null>(null);
   const pickMarkerRef = useRef<L.Marker | null>(null);
   const fittedRef = useRef(false);
   const centeredOnUserRef = useRef(false);
-  const [darkTiles, setDarkTiles] = useState(true);
+
+  const { resolvedTheme } = useTheme();
+  const [darkTilesOverride, setDarkTilesOverride] = useState<boolean | null>(null);
+  const darkTiles = darkTilesOverride !== null ? darkTilesOverride : resolvedTheme === 'dark';
 
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
 
-    // Neutral wide view when neither user GPS nor real reports exist yet
     const center: [number, number] = userPosition
       ? [userPosition.lat, userPosition.lng]
       : pickedCoords
@@ -118,10 +137,13 @@ export const HazardMap: React.FC<HazardMapProps> = ({
       : [20.5937, 78.9629];
     const zoom = userPosition || pickedCoords ? 15 : 5;
 
-    const map = L.map(containerRef.current, { center, zoom });
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    const map = L.map(containerRef.current, { center, zoom, zoomControl: false });
+    L.control.zoom({ position: 'bottomright' }).addTo(map);
+
+    tileLayerRef.current = L.tileLayer(ECO_TOPO_TILES, {
       maxZoom: 19,
-      attribution: '&copy; OpenStreetMap contributors',
+      maxNativeZoom: 17,
+      attribution: 'Tiles &copy; Esri &mdash; OpenStreetMap contributors',
     }).addTo(map);
 
     markersRef.current = L.layerGroup().addTo(map);
@@ -142,9 +164,12 @@ export const HazardMap: React.FC<HazardMapProps> = ({
     return () => {
       map.remove();
       mapRef.current = null;
+      tileLayerRef.current = null;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // No API key required: CSS classes handle Eco Light vs Midnight Forest Dark styling on Esri World Topo.
 
   useEffect(() => {
     const map = mapRef.current;
@@ -166,46 +191,50 @@ export const HazardMap: React.FC<HazardMapProps> = ({
     layer.clearLayers();
     markerMapRef.current = {};
 
+    const subtleText = darkTiles ? '#B6D5C3' : '#3B5B4B';
+    const strongText = darkTiles ? '#EAF5EE' : '#0B2D20';
+    const divider = darkTiles ? 'rgba(209,234,222,0.16)' : 'rgba(11,45,32,0.12)';
+
     reports.forEach((report) => {
       const meta = HAZARD_META[report.hazard_type];
       const st = STATUS_META[report.status];
       const safeImg = safeImageUrl(report.image_url);
       const marker = L.marker([report.latitude, report.longitude], {
-        icon: createHazardIcon(report),
+        icon: createHazardIcon(report, darkTiles),
       });
 
       const imgHtml = safeImg
-        ? `<img src="${safeImg}" alt="${escapeHtml(meta.label)}" style="width:100%;height:110px;object-fit:cover;border-radius:8px;margin-top:8px;border:1px solid #21324B;" />`
+        ? `<img src="${safeImg}" alt="${escapeHtml(meta.label)}" style="width:100%;height:115px;object-fit:cover;border-radius:10px;margin-top:8px;border:1px solid ${divider};" />`
         : '';
 
       const confHtml =
         report.confidence !== null
           ? `<div style="display:flex;justify-content:space-between;gap:12px;">
-               <span style="color:#94a3b8;">Confidence</span>
-               <span style="color:#00D9FF;font-family:monospace;">${Math.round(report.confidence * 100)}%</span>
+               <span style="color:${subtleText};">Confidence</span>
+               <span style="color:#107A4B;font-weight:700;font-family:monospace;">${Math.round(report.confidence * 100)}%</span>
              </div>`
           : '';
 
       marker.bindPopup(`
-        <div style="min-width:210px;font-size:12px;line-height:1.5;">
+        <div style="min-width:220px;font-size:12px;line-height:1.5;color:${strongText};">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px;">
-            <strong style="color:${meta.color};font-size:13px;">${escapeHtml(meta.label)}</strong>
-            <span style="font-size:10px;font-weight:600;color:${st.dotColor};">${st.label}</span>
+            <strong style="color:${meta.color};font-size:13.5px;">${escapeHtml(meta.label)}</strong>
+            <span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:9999px;background:${st.dotColor}22;color:${st.dotColor};">${st.label}</span>
           </div>
-          <div style="display:flex;flex-direction:column;gap:2px;">
+          <div style="display:flex;flex-direction:column;gap:3px;">
             <div style="display:flex;justify-content:space-between;gap:12px;">
-              <span style="color:#94a3b8;">Location</span>
+              <span style="color:${subtleText};">Location</span>
               <span style="font-family:monospace;font-size:10.5px;">${formatCoords(report.latitude, report.longitude)}</span>
             </div>
             <div style="display:flex;justify-content:space-between;gap:12px;">
-              <span style="color:#94a3b8;">Reported</span>
+              <span style="color:${subtleText};">Reported</span>
               <span>${formatRelativeTime(report.timestamp)}</span>
             </div>
             ${confHtml}
           </div>
           ${
             report.description
-              ? `<p style="margin:6px 0 0;padding-top:6px;border-top:1px solid #21324B;color:#cbd5e1;font-size:11px;">${escapeHtml(report.description)}</p>`
+              ? `<p style="margin:7px 0 0;padding-top:7px;border-top:1px solid ${divider};color:${subtleText};font-size:11.5px;">${escapeHtml(report.description)}</p>`
               : ''
           }
           ${imgHtml}
@@ -226,7 +255,7 @@ export const HazardMap: React.FC<HazardMapProps> = ({
         // ignore
       }
     }
-  }, [reports, onSelectHazard, userPosition, pickedCoords]);
+  }, [reports, onSelectHazard, userPosition, pickedCoords, darkTiles]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -249,20 +278,20 @@ export const HazardMap: React.FC<HazardMapProps> = ({
     if (radiusMeters && radiusMeters > 0) {
       L.circle([userPosition.lat, userPosition.lng], {
         radius: radiusMeters,
-        color: '#00D9FF',
-        weight: 1.5,
+        color: '#107A4B',
+        weight: 2,
         dashArray: '6 6',
-        fillColor: '#00D9FF',
-        fillOpacity: 0.08,
+        fillColor: '#107A4B',
+        fillOpacity: 0.10,
       }).addTo(layer);
     }
 
     L.marker([userPosition.lat, userPosition.lng], { icon: userIcon })
       .bindPopup(
         `<div style="font-size:12px;">
-          <strong style="color:#00D9FF;">Your GPS Location</strong><br/>
+          <strong style="color:#107A4B;">Your GPS Location</strong><br/>
           <span style="font-family:monospace;">${formatCoords(userPosition.lat, userPosition.lng)}</span>
-          ${userPosition.accuracy ? `<br/><span style="color:#94a3b8;">Accuracy ±${Math.round(userPosition.accuracy)} m</span>` : ''}
+          ${userPosition.accuracy ? `<br/><span style="color:#6B8E70;">Accuracy ±${Math.round(userPosition.accuracy)} m</span>` : ''}
         </div>`
       )
       .addTo(layer);
@@ -292,21 +321,30 @@ export const HazardMap: React.FC<HazardMapProps> = ({
 
   return (
     <div
-      className={`relative w-full overflow-hidden rounded-2xl border border-[#21324B] ${heightClass} ${
-        darkTiles ? 'osm-dark-filter' : ''
+      className={`relative w-full overflow-hidden rounded-2xl border border-[var(--rs-border-strong)] shadow-md ${heightClass} ${
+        darkTiles ? 'eco-map-dark' : 'eco-map-light'
       }`}
     >
       <div ref={containerRef} className="h-full w-full z-0" />
+
+      {/* Top-Left Live Eco Map Badge */}
+      <div className="pointer-events-none absolute top-3 left-3 z-[400] inline-flex items-center gap-2 rounded-xl border border-[var(--rs-border)] bg-[var(--rs-surface)] px-3 py-1.5 text-[11px] font-semibold text-[var(--rs-text)] shadow-sm backdrop-blur-md">
+        <Radio className="h-3.5 w-3.5 text-[#107A4B] animate-pulse" />
+        <span>Live Hazard Map</span>
+      </div>
+
+      {/* Top-Right Basemap Style Toggle */}
       <button
         type="button"
-        onClick={() => setDarkTiles((v) => !v)}
-        className="absolute top-3 right-3 z-[400] inline-flex items-center gap-1.5 rounded-xl border border-[#2D4364] bg-[#0D1626]/90 px-2.5 py-1.5 text-[11px] font-medium text-slate-200 hover:text-[#00D9FF] transition-colors"
+        onClick={() => setDarkTilesOverride((v) => !(v !== null ? v : resolvedTheme === 'dark'))}
+        className="absolute top-3 right-3 z-[400] inline-flex items-center gap-1.5 rounded-xl border border-[var(--rs-border)] bg-[var(--rs-surface)] px-3 py-1.5 text-[11px] font-semibold text-[var(--rs-text)] shadow-sm backdrop-blur-md hover:border-[#107A4B] transition-colors"
       >
-        <Layers className="h-3.5 w-3.5" />
-        {darkTiles ? 'Dark Map' : 'Light Map'}
+        <Layers className="h-3.5 w-3.5 text-[#107A4B]" />
+        {darkTiles ? 'Midnight Map' : 'Eco Map'}
       </button>
+
       {pickMode && (
-        <div className="pointer-events-none absolute bottom-3 left-3 z-[400] rounded-xl border border-[#00D9FF]/40 bg-[#0D1626]/90 px-3 py-1.5 text-xs text-[#7BE9FF]">
+        <div className="pointer-events-none absolute bottom-3 left-3 z-[400] rounded-xl border border-[#107A4B]/50 bg-[var(--rs-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--rs-text)] shadow-sm backdrop-blur-md">
           Click on the map to adjust the hazard pin
         </div>
       )}

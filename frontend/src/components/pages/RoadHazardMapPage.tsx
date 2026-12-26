@@ -185,18 +185,18 @@ export const RoadHazardMapPage: React.FC = () => {
 
       {/* Bad Weather / Fog Warning Banner */}
       {weather && weather.severe && (
-        <div className="rounded-2xl border-2 border-[#F28C28] bg-[#FFF7ED] px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+        <div className="rounded-2xl border-2 border-[#D97706] bg-[var(--rs-medium-bg)] px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
           <div className="flex items-start gap-3">
             {weather.code === 45 || weather.code === 48 || (weather.visibilityM !== null && weather.visibilityM < 1000) ? (
-              <CloudFog className="h-6 w-6 text-[#F28C28] shrink-0 mt-0.5" />
+              <CloudFog className="h-6 w-6 text-[var(--rs-medium)] shrink-0 mt-0.5" />
             ) : (
-              <CloudRain className="h-6 w-6 text-[#F28C28] shrink-0 mt-0.5" />
+              <CloudRain className="h-6 w-6 text-[var(--rs-medium)] shrink-0 mt-0.5" />
             )}
             <div>
-              <p className="text-base sm:text-lg font-bold text-[#173B57]">
+              <p className="text-base sm:text-lg font-bold text-[var(--rs-text)]">
                 ⚠️ Bad Weather Ahead — {weather.label}
               </p>
-              <p className="text-xs text-[#526779] mt-0.5">
+              <p className="text-xs text-[var(--rs-text-secondary)] mt-0.5">
                 {weather.label.includes('Rain') || weather.label === 'Thunderstorm'
                   ? 'Slippery roads and reduced visibility'
                   : 'Poor road visibility'}{' '}
@@ -219,7 +219,7 @@ export const RoadHazardMapPage: React.FC = () => {
             <button
               type="button"
               onClick={stopGpsWatch}
-              className="inline-flex items-center gap-2 rounded-xl border border-red-500/40 bg-red-500/15 px-3.5 py-2 text-xs font-medium text-red-300 hover:bg-red-500/25"
+              className="inline-flex items-center gap-2 rounded-xl border border-[#DC2626]/40 bg-[var(--rs-critical-bg)] px-3.5 py-2 text-xs font-semibold text-[var(--rs-critical)] hover:brightness-95 transition-all"
             >
               <Square className="h-3.5 w-3.5" />
               Stop GPS Alerts
@@ -241,7 +241,7 @@ export const RoadHazardMapPage: React.FC = () => {
               onClick={requestGps}
               className="rg-btn-secondary text-xs py-2"
             >
-              <Crosshair className="h-3.5 w-3.5 text-[#00D9FF]" />
+              <Crosshair className="h-3.5 w-3.5 text-[#107A4B]" />
               Locate Me
             </button>
           )}
@@ -251,29 +251,29 @@ export const RoadHazardMapPage: React.FC = () => {
             onClick={() => setPage('report')}
             className="rg-btn-secondary text-xs py-2"
           >
-            <MessageSquarePlus className="h-3.5 w-3.5 text-[#00D9FF]" />
+            <MessageSquarePlus className="h-3.5 w-3.5 text-[#107A4B]" />
             Report Hazard
           </button>
         </div>
 
         <div className="flex flex-wrap items-center gap-3 text-xs">
           {weather && !weather.severe && (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#21324B] bg-[#0D1626] px-2.5 py-1 text-[11px] text-slate-300">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--rs-border)] bg-[var(--rs-surface-muted)] px-2.5 py-1 text-[11px] font-medium text-[var(--rs-text)]">
               {weather.code >= 51 ? (
-                <CloudRain className="h-3.5 w-3.5 text-[#00D9FF]" />
+                <CloudRain className="h-3.5 w-3.5 text-[#20BFAE]" />
               ) : (
-                <Sun className="h-3.5 w-3.5 text-amber-300" />
+                <Sun className="h-3.5 w-3.5 text-[#D97706]" />
               )}
               {weather.label} • {weather.tempC.toFixed(0)}°C
               {weather.visibilityM !== null && ` • ${formatDistanceShort(weather.visibilityM)}`}
             </span>
           )}
-          <label className="flex items-center gap-2 text-[#7C2D12] font-medium">
+          <label className="flex items-center gap-2 text-[var(--rs-text)] font-medium">
             <span>Alert radius:</span>
             <select
               value={warningRadius}
               onChange={(e) => setWarningRadius(Number(e.target.value))}
-              className="bg-white border border-orange-300 rounded-lg px-2 py-1 text-xs font-mono font-semibold text-[#EA580C] focus:outline-none focus:border-orange-500"
+              className="bg-[var(--rs-input-bg)] border border-[var(--rs-border)] rounded-lg px-2 py-1 text-xs font-mono font-semibold text-[var(--rs-text)] focus:outline-none focus:border-[#20BFAE]"
             >
               <option value={100}>100 m</option>
               <option value={250}>250 m</option>
@@ -300,36 +300,41 @@ export const RoadHazardMapPage: React.FC = () => {
 
       {/* Main Layout: Large Map + Nearby Hazards List */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-        <div className="lg:col-span-8 xl:col-span-9 space-y-3">
+        <div className="lg:col-span-8 xl:col-span-9 rg-card p-2.5 space-y-2.5">
           <HazardMap
             reports={visibleReports}
             userPosition={userPosition}
             radiusMeters={userPosition ? warningRadius : undefined}
             focusHazardId={focusId}
-            heightClass="h-[520px] sm:h-[580px]"
+            heightClass="h-[500px] sm:h-[550px]"
           />
 
           {/* Compact Legend */}
-          <div className="flex flex-wrap items-center gap-4 px-1 text-xs font-medium text-[#7C2D12]">
-            {HAZARD_TYPES.map((t) => (
-              <span key={t} className="inline-flex items-center gap-1.5">
-                <span
-                  className="h-2.5 w-2.5 rounded-full"
-                  style={{ backgroundColor: HAZARD_META[t].color }}
-                />
-                {HAZARD_META[t].label}
-              </span>
-            ))}
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--rs-border)] bg-[var(--rs-surface-muted)] px-3.5 py-2 text-xs font-semibold text-[var(--rs-text)]">
+            <div className="flex flex-wrap items-center gap-4">
+              {HAZARD_TYPES.map((t) => (
+                <span key={t} className="inline-flex items-center gap-1.5">
+                  <span
+                    className="h-2.5 w-2.5 rounded-full"
+                    style={{ backgroundColor: HAZARD_META[t].color }}
+                  />
+                  {HAZARD_META[t].label}
+                </span>
+              ))}
+            </div>
+            <span className="text-[11px] font-medium text-[var(--rs-text-muted)]">
+              Real-time GPS &amp; OpenStreetMap
+            </span>
           </div>
         </div>
 
         {/* Nearby Hazards Sidebar */}
         <div className="lg:col-span-4 xl:col-span-3 rg-card p-4 space-y-3">
           <div>
-            <h2 className="text-sm font-bold text-[#173B57]">
+            <h2 className="text-sm font-bold text-[var(--rs-text)]">
               {userPosition ? 'Nearby Hazards' : 'Reported Hazards'}
             </h2>
-            <p className="text-[11px] font-medium text-[#526779]">
+            <p className="text-[11px] font-medium text-[var(--rs-text-secondary)]">
               {isLoading
                 ? 'Loading reports…'
                 : `${visibleReports.length} active report${visibleReports.length === 1 ? '' : 's'}`}
@@ -337,19 +342,19 @@ export const RoadHazardMapPage: React.FC = () => {
           </div>
 
           {!userPosition && (
-            <div className="rounded-xl border border-[#21324B] bg-[#0D1626] p-3 text-[11px] text-slate-400 flex items-start gap-2">
-              <MapPin className="h-3.5 w-3.5 text-[#00D9FF] shrink-0 mt-0.5" />
+            <div className="rounded-xl border border-[var(--rs-border)] bg-[var(--rs-surface-muted)] p-3 text-[11px] text-[var(--rs-text-secondary)] flex items-start gap-2">
+              <MapPin className="h-3.5 w-3.5 text-[#107A4B] shrink-0 mt-0.5" />
               <span>Enable GPS to calculate real distances and receive approaching warnings.</span>
             </div>
           )}
 
           {visibleReports.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-[#21324B] p-6 text-center space-y-2">
-              <p className="text-xs text-slate-400">No road hazards reported yet.</p>
+            <div className="rounded-xl border border-dashed border-[var(--rs-border-strong)] p-6 text-center space-y-2">
+              <p className="text-xs text-[var(--rs-text-secondary)]">No road hazards reported yet.</p>
               <button
                 type="button"
                 onClick={() => setPage('report')}
-                className="text-xs font-medium text-[#00D9FF] hover:underline"
+                className="text-xs font-semibold rs-accent-text hover:underline"
               >
                 Submit the first report →
               </button>
@@ -367,8 +372,8 @@ export const RoadHazardMapPage: React.FC = () => {
                     onClick={() => setFocusId(r.id)}
                     className={`w-full text-left rounded-xl border p-3 transition-colors space-y-1.5 ${
                       isClose
-                        ? 'border-[#D94B45] bg-[#FDF0EF]'
-                        : 'border-[#DCE6ED] bg-[#F5F9FC] hover:border-[#277DA1]'
+                        ? 'border-[#DC2626] bg-[var(--rs-critical-bg)]'
+                        : 'border-[var(--rs-border)] bg-[var(--rs-surface-muted)] hover:border-[#20BFAE]'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
@@ -384,7 +389,7 @@ export const RoadHazardMapPage: React.FC = () => {
                       {r.distance_m !== null && (
                         <span
                           className={`text-xs font-mono font-bold ${
-                            isClose ? 'text-[#D94B45]' : 'text-[#277DA1]'
+                            isClose ? 'text-[var(--rs-critical)]' : 'rs-accent-text'
                           }`}
                         >
                           {formatDistanceShort(r.distance_m)}
@@ -393,12 +398,12 @@ export const RoadHazardMapPage: React.FC = () => {
                     </div>
 
                     {r.description && (
-                      <p className="text-[11px] text-[#7C2D12] line-clamp-2">{r.description}</p>
+                      <p className="text-[11px] text-[var(--rs-text-secondary)] line-clamp-2">{r.description}</p>
                     )}
 
                     <div className="flex items-center justify-between text-[10.5px]">
-                      <span className="font-semibold text-[#B45309]">{st.label}</span>
-                      <span className="text-[#9A3412]/80 font-mono">
+                      <span className={`font-semibold ${st.textClass}`}>{st.label}</span>
+                      <span className="text-[var(--rs-text-muted)] font-mono">
                         {formatRelativeTime(r.timestamp)}
                       </span>
                     </div>

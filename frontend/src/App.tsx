@@ -1,5 +1,6 @@
 import React from 'react';
-import { X } from 'lucide-react';
+import { Leaf, Trees, X } from 'lucide-react';
+import { ForestBackdrop } from './components/ForestBackdrop';
 import { Navbar } from './components/Navbar';
 import { AIDetectionPage } from './components/pages/AIDetectionPage';
 import { AdminDashboardPage } from './components/pages/AdminDashboardPage';
@@ -8,6 +9,7 @@ import { ReportHazardPage } from './components/pages/ReportHazardPage';
 import { RoadHazardMapPage } from './components/pages/RoadHazardMapPage';
 import { UserLoginPage } from './components/pages/UserLoginPage';
 import { RouteShieldProvider, useRouteShield } from './context/RouteShieldContext';
+import { ThemeProvider } from './context/ThemeContext';
 
 const ActivePage: React.FC = () => {
   const { page, adminToken } = useRouteShield();
@@ -32,10 +34,10 @@ const ToastContainer: React.FC = () => {
   if (toasts.length === 0) return null;
 
   const toneMap = {
-    info: 'border-[#277DA1] bg-[#FFFFFF] text-[#173B57]',
-    success: 'border-[#A8D948] bg-[#F4FBE6] text-[#173B57]',
-    warning: 'border-[#F28C28] bg-[#FFF5EB] text-[#9A4A07]',
-    error: 'border-[#D94B45] bg-[#FDF0EF] text-[#8E2521]',
+    info: 'border-blue-500/60 bg-[var(--rs-info-bg)] text-[var(--rs-text)]',
+    success: 'border-emerald-500/60 bg-[var(--rs-safe-bg)] text-[var(--rs-text)]',
+    warning: 'border-amber-500/60 bg-[var(--rs-medium-bg)] text-[var(--rs-text)]',
+    error: 'border-red-500/60 bg-[var(--rs-critical-bg)] text-[var(--rs-text)]',
   };
 
   return (
@@ -43,13 +45,13 @@ const ToastContainer: React.FC = () => {
       {toasts.map((t) => (
         <div
           key={t.id}
-          className={`flex items-start justify-between gap-3 rounded-2xl border px-4 py-3 text-xs font-medium shadow-lg ${toneMap[t.kind]}`}
+          className={`flex items-start justify-between gap-3 rounded-2xl border px-4 py-3 text-xs font-medium shadow-lg backdrop-blur-md ${toneMap[t.kind]}`}
         >
           <span>{t.message}</span>
           <button
             type="button"
             onClick={() => dismissToast(t.id)}
-            className="opacity-70 hover:opacity-100 shrink-0"
+            className="hover:opacity-80 shrink-0"
             aria-label="Dismiss notification"
           >
             <X className="h-3.5 w-3.5" />
@@ -60,16 +62,35 @@ const ToastContainer: React.FC = () => {
   );
 };
 
-export const App: React.FC = () => (
-  <RouteShieldProvider>
-    <div className="min-h-screen bg-[#FFF1F5] text-[#193B56] flex flex-col">
-      <Navbar />
-      <main className="flex-1 mx-auto w-full max-w-7xl px-4 py-5 sm:px-6">
-        <ActivePage />
-      </main>
-      <ToastContainer />
+const EcoFooter: React.FC = () => (
+  <footer className="relative z-10 mx-auto w-full max-w-7xl px-4 pb-5 pt-2 sm:px-6">
+    <div className="rg-card px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div className="flex items-center gap-2 text-xs font-semibold text-[var(--rs-text)]">
+        <Trees className="h-4 w-4 text-[#107A4B]" />
+        <span>Together for a Safer, Greener Tomorrow</span>
+      </div>
+      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#107A4B]/30 bg-[var(--rs-surface-muted)] px-3 py-1 text-[11px] font-semibold rs-accent-text">
+        <Leaf className="h-3.5 w-3.5" />
+        Green by Design
+      </span>
     </div>
-  </RouteShieldProvider>
+  </footer>
+);
+
+export const App: React.FC = () => (
+  <ThemeProvider>
+    <RouteShieldProvider>
+      <div className="relative min-h-screen flex flex-col text-[var(--rs-text)]">
+        <ForestBackdrop />
+        <Navbar />
+        <main className="flex-1 mx-auto w-full max-w-7xl px-4 py-5 sm:px-6 relative z-10">
+          <ActivePage />
+        </main>
+        <EcoFooter />
+        <ToastContainer />
+      </div>
+    </RouteShieldProvider>
+  </ThemeProvider>
 );
 
 export default App;

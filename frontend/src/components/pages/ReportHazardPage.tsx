@@ -93,31 +93,31 @@ export const ReportHazardPage: React.FC = () => {
           <CheckCircle2 className="h-7 w-7" />
         </div>
         <div>
-          <h1 className="text-xl font-bold text-[#14532D]">
+          <h1 className="text-xl font-bold text-[var(--rs-text)]">
             {wasDuplicate ? 'Already Reported' : 'Report Submitted'}
           </h1>
-          <p className="text-xs text-[#14532D]/75 mt-1">
+          <p className="text-xs text-[var(--rs-text-secondary)] mt-1">
             {wasDuplicate
               ? `This hazard (${submitted.id}) was already reported at this location. Drivers are notified only once.`
               : `Your report (${submitted.id}) is saved, visible on the shared map, and ready for admin review.`}
           </p>
         </div>
-        <div className="rounded-xl bg-[#0D1626] border border-[#21324B] p-4 text-left text-xs space-y-2">
+        <div className="rounded-xl bg-[var(--rs-surface-muted)] border border-[var(--rs-border)] p-4 text-left text-xs space-y-2">
           <div className="flex justify-between">
-            <span className="text-slate-400">Hazard</span>
+            <span className="text-[var(--rs-text-secondary)]">Hazard</span>
             <span className={`font-semibold ${HAZARD_META[submitted.hazard_type].textClass}`}>
               {HAZARD_META[submitted.hazard_type].label}
             </span>
           </div>
           <div className="flex justify-between">
-            <span className="text-slate-400">Location</span>
-            <span className="font-mono text-slate-200">
+            <span className="text-[var(--rs-text-secondary)]">Location</span>
+            <span className="font-mono text-[var(--rs-text)]">
               {formatCoords(submitted.latitude, submitted.longitude)}
             </span>
           </div>
           <div className="flex justify-between">
-            <span className="text-slate-400">Status</span>
-            <span className="text-amber-300 font-medium">Pending</span>
+            <span className="text-[var(--rs-text-secondary)]">Status</span>
+            <span className="text-[var(--rs-medium)] font-semibold">Pending</span>
           </div>
         </div>
         <div className="flex justify-center gap-3">
@@ -136,8 +136,8 @@ export const ReportHazardPage: React.FC = () => {
   return (
     <form onSubmit={handleSubmit} className="max-w-4xl mx-auto space-y-5">
       <div>
-        <h1 className="text-xl font-bold text-[#173B57]">Report a Road Hazard</h1>
-        <p className="text-sm text-[#526779] mt-1">
+        <h1 className="text-xl font-bold text-[var(--rs-text)]">Report a Road Hazard</h1>
+        <p className="text-sm text-[var(--rs-text-secondary)] mt-1">
           Share a hazard photo and GPS location to warn nearby drivers instantly.
         </p>
       </div>
@@ -147,9 +147,9 @@ export const ReportHazardPage: React.FC = () => {
         <div className="space-y-4">
           {/* 1. Photo */}
           <div className="rg-card p-4 space-y-3">
-            <label className="text-sm font-semibold text-[#173B57] block">1. Upload Photograph</label>
+            <label className="text-sm font-semibold text-[var(--rs-text)] block">1. Upload Photograph</label>
             {imagePreview ? (
-              <div className="relative rounded-xl overflow-hidden border border-[#21324B] bg-[#080D18]">
+              <div className="relative rounded-xl overflow-hidden border border-[var(--rs-border)] bg-[var(--rs-surface-muted)]">
                 <img
                   src={imagePreview}
                   alt="Hazard preview"
@@ -161,16 +161,16 @@ export const ReportHazardPage: React.FC = () => {
                     setImageFile(null);
                     setImagePreview(null);
                   }}
-                  className="absolute top-2 right-2 rounded-lg bg-[#080D18]/85 p-1.5 text-slate-200 hover:text-red-300"
+                  className="absolute top-2 right-2 rounded-lg bg-[#103B32]/85 p-1.5 text-white hover:text-red-300"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
             ) : (
-              <label className="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-[#2D4364] bg-[#0D1626] p-6 cursor-pointer hover:border-[#00D9FF]/60 text-center">
-                <Upload className="h-6 w-6 text-[#00D9FF] mb-2" />
-                <span className="text-xs font-medium text-white">Click to upload photo</span>
-                <span className="text-[11px] text-slate-500 mt-0.5">JPG, PNG, or WebP</span>
+              <label className="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-[#107A4B]/50 bg-[var(--rs-surface-muted)] p-6 cursor-pointer hover:border-[#107A4B] hover:bg-[var(--rs-surface-hover)] text-center transition-colors">
+                <Upload className="h-6 w-6 text-[#107A4B] mb-2" />
+                <span className="text-xs font-semibold text-[var(--rs-text)]">Click to upload photo</span>
+                <span className="text-[11px] text-[var(--rs-text-muted)] mt-0.5">JPG, PNG, or WebP</span>
                 <input
                   type="file"
                   accept="image/*"
@@ -183,7 +183,7 @@ export const ReportHazardPage: React.FC = () => {
 
           {/* 2. Category */}
           <div className="rg-card p-4 space-y-3">
-            <label className="text-sm font-semibold text-[#173B57] block">2. Hazard Category</label>
+            <label className="text-sm font-semibold text-[var(--rs-text)] block">2. Hazard Category</label>
             <div className="grid grid-cols-2 gap-2.5">
               {HAZARD_TYPES.map((type) => {
                 const meta = HAZARD_META[type];
@@ -195,11 +195,11 @@ export const ReportHazardPage: React.FC = () => {
                     onClick={() => setHazardType(type)}
                     className={`rounded-xl border p-3 text-left transition-colors ${
                       selected
-                        ? 'border-[#277DA1] bg-[#EBF5FA]'
-                        : 'border-[#DCE6ED] bg-[#F5F9FC] hover:border-[#277DA1]'
+                        ? 'border-[#107A4B] bg-[var(--rs-surface-muted)] ring-2 ring-[#107A4B]/25'
+                        : 'border-[var(--rs-border)] bg-[var(--rs-surface-solid)] hover:border-[#107A4B]'
                     }`}
                   >
-                    <span className="flex items-center gap-2 text-xs font-semibold text-[#173B57]">
+                    <span className="flex items-center gap-2 text-xs font-semibold text-[var(--rs-text)]">
                       <span
                         className="h-2.5 w-2.5 rounded-full"
                         style={{ backgroundColor: meta.color }}
@@ -214,8 +214,8 @@ export const ReportHazardPage: React.FC = () => {
 
           {/* 3. Description */}
           <div className="rg-card p-4 space-y-2.5">
-            <label className="text-sm font-semibold text-[#173B57] block">
-              3. Description <span className="text-xs font-normal text-[#526779]">(optional)</span>
+            <label className="text-sm font-semibold text-[var(--rs-text)] block">
+              3. Description <span className="text-xs font-normal text-[var(--rs-text-secondary)]">(optional)</span>
             </label>
             <textarea
               value={description}
@@ -232,8 +232,8 @@ export const ReportHazardPage: React.FC = () => {
         <div className="rg-card p-4 space-y-3.5 flex flex-col">
           <div className="flex items-center justify-between gap-2">
             <div>
-              <h2 className="text-sm font-semibold text-[#173B57]">4. GPS Location</h2>
-              <p className="text-[11px] text-[#526779]">
+              <h2 className="text-sm font-semibold text-[var(--rs-text)]">4. GPS Location</h2>
+              <p className="text-[11px] text-[var(--rs-text-secondary)]">
                 Retrieved automatically or click the map to pin
               </p>
             </div>
@@ -246,13 +246,13 @@ export const ReportHazardPage: React.FC = () => {
               disabled={gpsStatus === 'requesting'}
               className="rg-btn-secondary text-xs py-1.5 px-3 shrink-0"
             >
-              <Crosshair className="h-3.5 w-3.5 text-[#00D9FF]" />
+              <Crosshair className="h-3.5 w-3.5 text-[#107A4B]" />
               {gpsStatus === 'requesting' ? 'Locating…' : 'Get GPS'}
             </button>
           </div>
 
           {gpsError && (
-            <p className="rounded-lg border border-amber-500/35 bg-amber-500/10 px-3 py-2 text-[11px] text-amber-200">
+            <p className="rounded-lg border border-[#D97706] bg-[var(--rs-medium-bg)] px-3 py-2 text-[11px] text-[var(--rs-text)]">
               {gpsError} — You can click the map below to set the location manually.
             </p>
           )}
@@ -269,9 +269,9 @@ export const ReportHazardPage: React.FC = () => {
             heightClass="h-[300px]"
           />
 
-          <div className="rounded-xl bg-[#F5F9FC] border border-[#DCE6ED] px-3.5 py-2.5 text-xs flex items-center justify-between">
-            <span className="text-[#526779]">Selected coordinates</span>
-            <span className="font-mono font-semibold text-[#277DA1]">
+          <div className="rounded-xl bg-[var(--rs-surface-muted)] border border-[var(--rs-border)] px-3.5 py-2.5 text-xs flex items-center justify-between">
+            <span className="text-[var(--rs-text-secondary)]">Selected coordinates</span>
+            <span className="font-mono font-semibold rs-accent-text">
               {coords ? formatCoords(coords.lat, coords.lng) : 'Not set yet'}
             </span>
           </div>

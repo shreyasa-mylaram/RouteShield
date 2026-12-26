@@ -209,22 +209,22 @@ export const AIDetectionPage: React.FC = () => {
   return (
     <div className="max-w-4xl mx-auto space-y-5">
       <div>
-        <h1 className="text-xl font-bold text-[#193B56] flex items-center gap-2">
-          <Camera className="h-5 w-5 text-[#D96B91]" />
+        <h1 className="text-xl font-bold text-[var(--rs-text)] flex items-center gap-2">
+          <Camera className="h-5 w-5 text-[#107A4B]" />
           AI Road Hazard Detection
         </h1>
-        <p className="text-sm text-[#526779] mt-1">
+        <p className="text-sm text-[var(--rs-text-secondary)] mt-1">
           Upload a road photograph or use your vehicle camera to detect hazards ahead.
         </p>
       </div>
 
       {/* Status Banner (only shown when model is ready) */}
       {modelReady && (
-        <div className="rounded-2xl border border-[#25865B] bg-[#EDF7F2] p-4 flex items-start gap-3 text-xs text-[#173B57]">
-          <CheckCircle2 className="h-4 w-4 text-[#25865B] shrink-0 mt-0.5" />
+        <div className="rounded-2xl border border-[#16A34A]/60 bg-[var(--rs-safe-bg)] p-4 flex items-start gap-3 text-xs text-[var(--rs-text)]">
+          <CheckCircle2 className="h-4 w-4 text-[var(--rs-safe)] shrink-0 mt-0.5" />
           <div className="space-y-1">
             <p className="font-semibold">Model Connected: {health?.model_name}</p>
-            <p className="text-[#526779] leading-relaxed">
+            <p className="text-[var(--rs-text-secondary)] leading-relaxed">
               Supported categories: Fallen Tree, Landslide, Road Collapse, and Stone.
             </p>
           </div>
@@ -275,11 +275,11 @@ export const AIDetectionPage: React.FC = () => {
       )}
 
       {unclassifiedAlert && (
-        <div className="rounded-2xl border-2 border-[#F28C28] bg-[#FFF7ED] px-5 py-4 flex items-center gap-3 shadow-sm">
-          <AlertTriangle className="h-6 w-6 text-[#F28C28] shrink-0" />
+        <div className="rounded-2xl border-2 border-[#D97706] bg-[var(--rs-medium-bg)] px-5 py-4 flex items-center gap-3 shadow-sm">
+          <AlertTriangle className="h-6 w-6 text-[var(--rs-medium)] shrink-0" />
           <div>
-            <p className="text-base font-bold text-[#173B57]">⚠️ Hazard Ahead</p>
-            <p className="text-xs text-[#526779] mt-0.5">
+            <p className="text-base font-bold text-[var(--rs-text)]">⚠️ Hazard Ahead</p>
+            <p className="text-xs text-[var(--rs-text-secondary)] mt-0.5">
               Drive cautiously and watch the road ahead.
             </p>
           </div>
@@ -364,8 +364,8 @@ export const AIDetectionPage: React.FC = () => {
         ) : (
           <>
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <label className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#193B56] px-4 py-2.5 text-xs font-semibold text-white shadow-sm hover:bg-[#132D42] cursor-pointer transition-colors">
-                <Upload className="h-4 w-4 text-white" />
+              <label className="rg-btn-primary text-xs cursor-pointer">
+                <Upload className="h-4 w-4" />
                 {file ? 'Replace Image' : 'Upload Image'}
                 <input
                   type="file"
@@ -386,7 +386,7 @@ export const AIDetectionPage: React.FC = () => {
                       setError(null);
                       setUnclassifiedAlert(false);
                     }}
-                    className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#FFFFFF] border border-[#F3C6D5] px-3.5 py-2.5 text-xs font-semibold text-[#D94B50] hover:bg-[#FFF7F9] transition-colors"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[var(--rs-surface-solid)] border border-[#DC2626]/50 px-3.5 py-2.5 text-xs font-semibold text-[var(--rs-critical)] hover:bg-[var(--rs-critical-bg)] transition-colors"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                     Remove
@@ -397,7 +397,7 @@ export const AIDetectionPage: React.FC = () => {
                   type="button"
                   onClick={handleDetect}
                   disabled={!file || isDetecting}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#D96B91] px-4 py-2.5 text-xs font-semibold text-white shadow-sm hover:bg-[#C6577D] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0B2D20] px-4 py-2.5 text-xs font-semibold text-white shadow-sm hover:bg-[#0E3B2A] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                 >
                   <Search className="h-4 w-4" />
                   {isDetecting ? 'Running Detection…' : 'Detect Hazard'}
@@ -406,10 +406,10 @@ export const AIDetectionPage: React.FC = () => {
             </div>
 
             {/* Sensitivity / Confidence Threshold */}
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#F3C6D5] bg-[#FFF7F9] px-3.5 py-2 text-xs text-[#193B56]">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--rs-border)] bg-[var(--rs-surface-muted)] px-3.5 py-2 text-xs text-[var(--rs-text)]">
               <label htmlFor="conf-slider" className="font-semibold">
                 Confidence threshold:{' '}
-                <span className="font-mono text-[#D96B91]">{Math.round(confThreshold * 100)}%</span>
+                <span className="font-mono rs-accent-text">{Math.round(confThreshold * 100)}%</span>
               </label>
               <input
                 id="conf-slider"
@@ -419,13 +419,13 @@ export const AIDetectionPage: React.FC = () => {
                 step={0.05}
                 value={confThreshold}
                 onChange={(e) => setConfThreshold(Number(e.target.value))}
-                className="w-44 accent-[#D96B91] cursor-pointer"
+                className="w-44 accent-[#107A4B] cursor-pointer"
               />
             </div>
 
-            {/* Image Preview or Baby Pink Dropzone */}
+            {/* Image Preview or Forest Dropzone */}
             {previewUrl ? (
-              <div className="relative rounded-2xl border border-[#F3C6D5] bg-[#FFF7F9] p-3 flex items-center justify-center overflow-hidden min-h-[260px]">
+              <div className="relative rounded-2xl border border-[var(--rs-border-strong)] bg-[var(--rs-surface-muted)] p-3 flex items-center justify-center overflow-hidden min-h-[260px]">
                 <img
                   ref={imgRef}
                   src={previewUrl}
@@ -441,17 +441,17 @@ export const AIDetectionPage: React.FC = () => {
                 )}
               </div>
             ) : (
-              <label className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[#D96B91] bg-[#FFF7F9] hover:bg-[#FFEBF0] hover:border-[#C6577D] px-6 py-10 cursor-pointer transition-colors text-center">
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#FFFFFF] border border-[#F3C6D5] shadow-sm mb-3">
-                  <CloudUpload className="h-7 w-7 text-[#D96B91]" />
+              <label className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[#107A4B]/50 bg-[var(--rs-surface-muted)] hover:border-[#107A4B] hover:bg-[var(--rs-surface-hover)] px-6 py-10 cursor-pointer transition-colors text-center">
+                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--rs-surface-solid)] border border-[var(--rs-border)] shadow-sm mb-3">
+                  <CloudUpload className="h-7 w-7 text-[#107A4B]" />
                 </div>
-                <span className="text-sm font-bold text-[#193B56]">
+                <span className="text-sm font-bold text-[var(--rs-text)]">
                   Drop your road image here
                 </span>
-                <span className="text-xs font-medium text-[#526779] mt-1">
+                <span className="text-xs font-medium text-[var(--rs-text-secondary)] mt-1">
                   or click to browse files
                 </span>
-                <span className="text-[11px] text-[#526779] mt-2">
+                <span className="text-[11px] text-[var(--rs-text-muted)] mt-2">
                   JPG, PNG, WEBP · Maximum file size as configured
                 </span>
                 <input
@@ -466,26 +466,26 @@ export const AIDetectionPage: React.FC = () => {
         )}
 
         {error && (
-          <div className="rounded-xl border border-[#D94B50] bg-[#FDF0EF] p-3.5 text-xs font-medium text-[#8E2521]">
+          <div className="rounded-xl border border-[#DC2626] bg-[var(--rs-critical-bg)] p-3.5 text-xs font-medium text-[var(--rs-critical)]">
             {error}
           </div>
         )}
 
         {/* Detection Output */}
         {result && (
-          <div className="space-y-3 border-t border-[#F3C6D5] pt-4">
+          <div className="space-y-3 border-t border-[var(--rs-border)] pt-4">
             {!result.configured ? (
-              <div className="rounded-xl border border-[#F2A23A] bg-[#FFF7ED] p-4 text-xs text-[#193B56] space-y-1">
-                <p className="font-semibold text-sm text-[#193B56]">Detection Model Not Configured</p>
-                <p className="text-[#526779] leading-relaxed">{result.notice}</p>
+              <div className="rounded-xl border border-[#D97706] bg-[var(--rs-medium-bg)] p-4 text-xs text-[var(--rs-text)] space-y-1">
+                <p className="font-semibold text-sm text-[var(--rs-text)]">Detection Model Not Configured</p>
+                <p className="text-[var(--rs-text-secondary)] leading-relaxed">{result.notice}</p>
               </div>
             ) : result.detections.length === 0 ? (
-              <div className="rounded-xl border border-[#F3C6D5] bg-[#FFF7F9] p-4 text-xs text-[#193B56]">
+              <div className="rounded-xl border border-[var(--rs-border)] bg-[var(--rs-surface-muted)] p-4 text-xs text-[var(--rs-text)]">
                 {result.notice}
               </div>
             ) : (
               <div className="space-y-2.5">
-                <h2 className="text-sm font-semibold text-[#193B56]">
+                <h2 className="text-sm font-semibold text-[var(--rs-text)]">
                   Detected Hazard{result.detections.length > 1 ? 's' : ''} ({result.detections.length})
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -494,12 +494,12 @@ export const AIDetectionPage: React.FC = () => {
                     return (
                       <div
                         key={d.id}
-                        className="rounded-xl border border-[#F3C6D5] bg-[#FFF7F9] p-3.5 flex items-center justify-between gap-3"
+                        className="rounded-xl border border-[var(--rs-border)] bg-[var(--rs-surface-muted)] p-3.5 flex items-center justify-between gap-3"
                       >
-                        <span className="font-semibold text-sm text-[#193B56]">
+                        <span className="font-semibold text-sm text-[var(--rs-text)]">
                           {meta.label}
                         </span>
-                        <span className="font-mono text-sm font-bold text-[#D96B91]">
+                        <span className="font-mono text-sm font-bold rs-accent-text">
                           {Math.round(d.confidence * 100)}%
                         </span>
                       </div>
@@ -514,15 +514,15 @@ export const AIDetectionPage: React.FC = () => {
 
       {/* Supported Categories Reference */}
       <div className="rg-card p-4 space-y-2.5">
-        <div className="flex items-center gap-2 text-xs font-semibold text-[#193B56]">
-          <Info className="h-4 w-4 text-[#D96B91]" />
+        <div className="flex items-center gap-2 text-xs font-semibold text-[var(--rs-text)]">
+          <Info className="h-4 w-4 text-[#107A4B]" />
           Supported Hazard Categories
         </div>
         <div className="flex flex-wrap gap-2">
           {HAZARD_TYPES.map((t) => (
             <span
               key={t}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#F3C6D5] bg-[#FFF7F9] px-3 py-1 text-xs font-semibold text-[#193B56]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--rs-border)] bg-[var(--rs-surface-muted)] px-3 py-1 text-xs font-semibold text-[var(--rs-text)]"
             >
               <span
                 className="h-2 w-2 rounded-full"

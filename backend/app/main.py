@@ -27,9 +27,12 @@ from .database import (
     authenticate_user,
     compute_stats,
     create_report,
+    create_session,
     create_user,
     delete_report,
+    delete_session,
     get_report,
+    get_session,
     get_user_by_id,
     init_db,
     list_reports,
@@ -59,9 +62,7 @@ UPLOADS_DIR.mkdir(parents=True, exist_ok=True)
 ADMIN_USERNAME = os.environ.get("RouteShield_ADMIN_USERNAME", "admin")
 ADMIN_PASSWORD = os.environ.get("RouteShield_ADMIN_PASSWORD", "RouteShield123")
 
-# Separate in-memory sessions for Admin and regular Users
-_admin_sessions: Dict[str, str] = {}
-_user_sessions: Dict[str, str] = {}
+# Sessions are persisted in SQLite (`sessions` table) so logins survive restarts.
 
 app = FastAPI(
     title="RouteShield API",
@@ -127,7 +128,7 @@ def require_admin(authorization: Optional[str] = Header(default=None)) -> str:
     if not authorization or not authorization.startswith("Bearer "):
         raise HTTPException(status_code=401, detail="Admin authentication required.")
     token = authorization.removeprefix("Bearer ").strip()
-    username = _admin_sessions.get(token)
+    username = get_session(token, "admin")
     if not username:
         raise HTTPException(status_code=401, detail="Invalid or expired admin session.")
     return username
@@ -154,7 +155,7 @@ def admin_login(body: AdminLoginRequest) -> AdminLoginResponse:
     if not (valid_user and valid_pass):
         raise HTTPException(status_code=401, detail="Invalid username or password.")
     token = secrets.token_urlsafe(32)
-    _admin_sessions[token] = ADMIN_USERNAME
+    create_session(token, "admin", ADMIN_USERNAME)
     return AdminLoginResponse(token=token, username=ADMIN_USERNAME)
 
 
@@ -162,7 +163,7 @@ def admin_login(body: AdminLoginRequest) -> AdminLoginResponse:
 def admin_logout(authorization: Optional[str] = Header(default=None)) -> dict:
     if authorization and authorization.startswith("Bearer "):
         token = authorization.removeprefix("Bearer ").strip()
-        _admin_sessions.pop(token, None)
+        delete_session(token)
     return {"ok": True}
 
 
@@ -175,7 +176,7 @@ def require_user(authorization: Optional[str] = Header(default=None)) -> UserPub
     if not authorization or not authorization.startswith("Bearer "):
         raise HTTPException(status_code=401, detail="User authentication required.")
     token = authorization.removeprefix("Bearer ").strip()
-    user_id = _user_sessions.get(token)
+    user_id = get_session(token, "user")
     if not user_id:
         raise HTTPException(status_code=401, detail="Invalid or expired user session.")
     user = get_user_by_id(user_id)
@@ -191,7 +192,7 @@ def user_register(body: UserRegisterRequest) -> UserAuthResponse:
     except ValueError as exc:
         raise HTTPException(status_code=409, detail=str(exc)) from exc
     token = secrets.token_urlsafe(32)
-    _user_sessions[token] = user["id"]
+    create_session(token, "user", user["id"])
     return UserAuthResponse(token=token, user=UserPublic(**user))
 
 
@@ -201,7 +202,7 @@ def user_login(body: UserLoginRequest) -> UserAuthResponse:
     if not user:
         raise HTTPException(status_code=401, detail="Invalid email or password.")
     token = secrets.token_urlsafe(32)
-    _user_sessions[token] = user["id"]
+    create_session(token, "user", user["id"])
     return UserAuthResponse(token=token, user=UserPublic(**user))
 
 
@@ -209,7 +210,7 @@ def user_login(body: UserLoginRequest) -> UserAuthResponse:
 def user_logout(authorization: Optional[str] = Header(default=None)) -> dict:
     if authorization and authorization.startswith("Bearer "):
         token = authorization.removeprefix("Bearer ").strip()
-        _user_sessions.pop(token, None)
+        delete_session(token)
     return {"ok": True}
 
 

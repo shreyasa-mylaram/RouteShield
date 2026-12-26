@@ -94,6 +94,16 @@ def init_db() -> None:
             """
         )
         conn.execute("CREATE UNIQUE INDEX IF NOT EXISTS idx_users_email ON users(email)")
+        conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS sessions (
+                token TEXT PRIMARY KEY,
+                role TEXT NOT NULL,
+                subject_id TEXT NOT NULL,
+                created_at TEXT NOT NULL
+            )
+            """
+        )
 
 
 def _row_to_report(
@@ -345,6 +355,32 @@ def authenticate_user(email: str, password: str) -> Optional[dict]:
     }
 
 
+def create_session(token: str, role: str, subject_id: str) -> None:
+    now_iso = datetime.now(timezone.utc).isoformat()
+    with get_conn() as conn:
+        conn.execute(
+            """
+            INSERT OR REPLACE INTO sessions (token, role, subject_id, created_at)
+            VALUES (?, ?, ?, ?)
+            """,
+            (token, role, subject_id, now_iso),
+        )
+
+
+def get_session(token: str, role: str) -> Optional[str]:
+    with get_conn() as conn:
+        row = conn.execute(
+            "SELECT subject_id FROM sessions WHERE token = ? AND role = ?",
+            (token, role),
+        ).fetchone()
+    return str(row["subject_id"]) if row else None
+
+
+def delete_session(token: str) -> None:
+    with get_conn() as conn:
+        conn.execute("DELETE FROM sessions WHERE token = ?", (token,))
+
+
 def get_user_by_id(user_id: str) -> Optional[dict]:
     with get_conn() as conn:
         row = conn.execute(
@@ -359,3 +395,29 @@ def get_user_by_id(user_id: str) -> Optional[dict]:
         "email": row["email"],
         "created_at": row["created_at"],
     }
+
+
+def create_session(token: str, role: str, subject_id: str) -> None:
+    now_iso = datetime.now(timezone.utc).isoformat()
+    with get_conn() as conn:
+        conn.execute(
+            """
+            INSERT OR REPLACE INTO sessions (token, role, subject_id, created_at)
+            VALUES (?, ?, ?, ?)
+            """,
+            (token, role, subject_id, now_iso),
+        )
+
+
+def get_session(token: str, role: str) -> Optional[str]:
+    with get_conn() as conn:
+        row = conn.execute(
+            "SELECT subject_id FROM sessions WHERE token = ? AND role = ?",
+            (token, role),
+        ).fetchone()
+    return str(row["subject_id"]) if row else None
+
+
+def delete_session(token: str) -> None:
+    with get_conn() as conn:
+        conn.execute("DELETE FROM sessions WHERE token = ?", (token,))

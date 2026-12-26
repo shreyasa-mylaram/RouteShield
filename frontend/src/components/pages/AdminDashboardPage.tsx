@@ -92,12 +92,12 @@ export const AdminDashboardPage: React.FC = () => {
       {/* Header */}
       <div className="rg-card p-4 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-lg font-bold text-[#173B57] flex items-center gap-2">
-            <ShieldCheck className="h-5 w-5 text-[#277DA1]" />
+          <h1 className="text-lg font-bold text-[var(--rs-text)] flex items-center gap-2">
+            <ShieldCheck className="h-5 w-5 text-[#107A4B]" />
             Admin Dashboard — All Reports
           </h1>
-          <p className="text-xs text-[#526779] mt-0.5">
-            Signed in as <span className="text-[#173B57] font-semibold">{adminUsername}</span> •{' '}
+          <p className="text-xs text-[var(--rs-text-secondary)] mt-0.5">
+            Signed in as <span className="text-[var(--rs-text)] font-semibold">{adminUsername}</span> •{' '}
             {filteredReports.length} of {reports.length} report{reports.length === 1 ? '' : 's'} shown
           </p>
         </div>
@@ -114,7 +114,7 @@ export const AdminDashboardPage: React.FC = () => {
           <button
             type="button"
             onClick={() => logoutAdmin()}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-red-500/35 bg-red-500/10 px-3.5 py-2 text-xs font-medium text-red-300 hover:bg-red-500/20"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#DC2626]/60 bg-[var(--rs-critical-bg)] px-3.5 py-2 text-xs font-semibold text-[var(--rs-critical)] hover:brightness-95 transition-all"
           >
             <LogOut className="h-3.5 w-3.5" />
             Sign Out
@@ -124,12 +124,12 @@ export const AdminDashboardPage: React.FC = () => {
 
       {/* Filters */}
       <div className="rg-card p-3.5 flex flex-wrap items-center gap-3 text-xs">
-        <label className="flex items-center gap-2 text-[#173B57] font-medium">
+        <label className="flex items-center gap-2 text-[var(--rs-text)] font-medium">
           <span>Status:</span>
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value as 'all' | ReportStatus)}
-            className="bg-[#F5F9FC] border border-[#DCE6ED] rounded-lg px-2.5 py-1.5 text-xs text-[#173B57] focus:outline-none focus:border-[#277DA1]"
+            className="bg-[var(--rs-input-bg)] border border-[var(--rs-border)] rounded-lg px-2.5 py-1.5 text-xs text-[var(--rs-text)] focus:outline-none focus:border-[#20BFAE]"
           >
             <option value="all">All Statuses</option>
             {ALL_STATUSES.map((s) => (
@@ -140,12 +140,12 @@ export const AdminDashboardPage: React.FC = () => {
           </select>
         </label>
 
-        <label className="flex items-center gap-2 text-[#173B57] font-medium">
+        <label className="flex items-center gap-2 text-[var(--rs-text)] font-medium">
           <span>Category:</span>
           <select
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value as 'all' | HazardType)}
-            className="bg-[#F5F9FC] border border-[#DCE6ED] rounded-lg px-2.5 py-1.5 text-xs text-[#173B57] focus:outline-none focus:border-[#277DA1]"
+            className="bg-[var(--rs-input-bg)] border border-[var(--rs-border)] rounded-lg px-2.5 py-1.5 text-xs text-[var(--rs-text)] focus:outline-none focus:border-[#20BFAE]"
           >
             <option value="all">All Categories</option>
             {HAZARD_TYPES.map((t) => (
@@ -179,8 +179,8 @@ export const AdminDashboardPage: React.FC = () => {
                   onClick={() => setSelectedId(r.id)}
                   className={`w-full text-left rounded-2xl border p-3.5 transition-colors space-y-2 ${
                     isSelected
-                      ? 'border-[#277DA1] bg-[#EBF5FA]'
-                      : 'border-[#DCE6ED] bg-[#FFFFFF] hover:border-[#277DA1]'
+                      ? 'border-[#107A4B] bg-[var(--rs-surface-muted)] ring-2 ring-[#107A4B]/25'
+                      : 'border-[var(--rs-border)] bg-[var(--rs-surface)] hover:border-[#107A4B]'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
@@ -199,10 +199,10 @@ export const AdminDashboardPage: React.FC = () => {
                   </div>
 
                   {r.description && (
-                    <p className="text-xs text-[#526779] line-clamp-2">{r.description}</p>
+                    <p className="text-xs text-[var(--rs-text-secondary)] line-clamp-2">{r.description}</p>
                   )}
 
-                  <div className="flex items-center justify-between text-[11px] text-[#526779] font-mono">
+                  <div className="flex items-center justify-between text-[11px] text-[var(--rs-text-muted)] font-mono">
                     <span>{r.id}</span>
                     <span>{new Date(r.timestamp).toLocaleString()}</span>
                   </div>
@@ -219,12 +219,12 @@ export const AdminDashboardPage: React.FC = () => {
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <div className="flex items-center gap-2">
-                    <h2 className="text-base font-bold text-[#173B57]">
+                    <h2 className="text-base font-bold text-[var(--rs-text)]">
                       {HAZARD_META[selectedReport.hazard_type].label}
                     </h2>
-                    <span className="text-xs font-mono text-[#526779]">{selectedReport.id}</span>
+                    <span className="text-xs font-mono text-[var(--rs-text-muted)]">{selectedReport.id}</span>
                   </div>
-                  <p className="text-xs text-[#526779] mt-1">
+                  <p className="text-xs text-[var(--rs-text-secondary)] mt-1">
                     Submitted {new Date(selectedReport.timestamp).toLocaleString()}
                   </p>
                 </div>
@@ -253,18 +253,18 @@ export const AdminDashboardPage: React.FC = () => {
 
               {/* Description & GPS */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                <div className="rounded-xl border border-[#DCE6ED] bg-[#F5F9FC] p-3 space-y-1">
-                  <div className="text-[#526779] font-medium">Description</div>
-                  <div className="text-[#173B57]">
+                <div className="rounded-xl border border-[var(--rs-border)] bg-[var(--rs-surface-muted)] p-3 space-y-1">
+                  <div className="text-[var(--rs-text-secondary)] font-medium">Description</div>
+                  <div className="text-[var(--rs-text)]">
                     {selectedReport.description || 'No description provided.'}
                   </div>
                 </div>
-                <div className="rounded-xl border border-[#DCE6ED] bg-[#F5F9FC] p-3 space-y-1">
-                  <div className="text-[#526779] font-medium flex items-center gap-1.5">
-                    <MapPin className="h-3.5 w-3.5 text-[#277DA1]" />
+                <div className="rounded-xl border border-[var(--rs-border)] bg-[var(--rs-surface-muted)] p-3 space-y-1">
+                  <div className="text-[var(--rs-text-secondary)] font-medium flex items-center gap-1.5">
+                    <MapPin className="h-3.5 w-3.5 text-[#107A4B]" />
                     GPS Coordinates
                   </div>
-                  <div className="font-mono font-semibold text-[#277DA1]">
+                  <div className="font-mono font-semibold rs-accent-text">
                     {formatCoords(selectedReport.latitude, selectedReport.longitude)}
                   </div>
                 </div>
@@ -278,8 +278,8 @@ export const AdminDashboardPage: React.FC = () => {
               />
 
               {/* Update Status Actions */}
-              <div className="space-y-2 border-t border-[#DCE6ED] pt-4">
-                <div className="text-xs font-semibold text-[#173B57]">Update Report Status</div>
+              <div className="space-y-2 border-t border-[var(--rs-border)] pt-4">
+                <div className="text-xs font-semibold text-[var(--rs-text)]">Update Report Status</div>
                 <div className="flex flex-wrap gap-2">
                   <button
                     type="button"

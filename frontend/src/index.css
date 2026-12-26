@@ -4,13 +4,120 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ============================================================================
+   RouteShield — Eco Forest / Pine & Mist Theme Tokens
+   Brand:   Deep Pine #0B2D20 | Primary Forest #0E3B2A
+            Emerald #107A4B   | Emerald Light #D1EADE / #EAF5EE
+            Sage Moss #6B8E70 / #7DA087
+   Light:   Forest Mist #F4F8F5 | Cards #FFFFFF | Hover #E8F2EC
+   Dark:    Midnight Forest #0B1D16 | Cards #0E261D | Hover/Border #133528
+   Hazards: Critical #DC2626 | High #D97706 | Medium #EAB308 | Safe #107A4B
+   ============================================================================ */
+
+:root,
+:root[data-appearance='light'] {
+  --rs-primary-deep: #0B2D20;
+  --rs-primary-forest: #0E3B2A;
+  --rs-emerald: #107A4B;
+  --rs-emerald-light: #D1EADE;
+  --rs-emerald-tint: #EAF5EE;
+  --rs-sage: #6B8E70;
+  --rs-sage-soft: #7DA087;
+
+  /* Surfaces (Forest Mist) */
+  --rs-bg: #F4F8F5;
+  --rs-surface: rgba(255, 255, 255, 0.90);
+  --rs-surface-solid: #FFFFFF;
+  --rs-surface-muted: #EAF5EE;
+  --rs-surface-hover: #E8F2EC;
+  --rs-sidebar: #0B2D20;
+  --rs-sidebar-border: #174D38;
+  --rs-border: rgba(11, 45, 32, 0.12);
+  --rs-border-strong: rgba(16, 122, 75, 0.30);
+
+  /* Text */
+  --rs-text: #0B2D20;
+  --rs-text-secondary: #3B5B4B;
+  --rs-text-muted: #6B8E70;
+  --rs-text-inverse: #FFFFFF;
+
+  /* Map & Inputs */
+  --rs-input-bg: #FFFFFF;
+  --rs-map-bg: #E8F2EC;
+  --rs-popup-bg: #FFFFFF;
+  --rs-shadow: 0 10px 28px -10px rgba(11, 45, 32, 0.12);
+
+  /* Semantic Hazard Severity (Theme-independent) */
+  --rs-critical: #DC2626;
+  --rs-critical-bg: #FEF2F2;
+  --rs-high: #D97706;
+  --rs-high-bg: #FFF7ED;
+  --rs-medium: #CA8A04;
+  --rs-medium-bg: #FEFCE8;
+  --rs-safe: #107A4B;
+  --rs-safe-bg: #EAF5EE;
+  --rs-info: #2563EB;
+  --rs-info-bg: #EFF6FF;
+}
+
+:root[data-appearance='dark'] {
+  --rs-primary-deep: #0B2D20;
+  --rs-primary-forest: #0E3B2A;
+  --rs-emerald: #22C57E;
+  --rs-emerald-light: #133528;
+  --rs-emerald-tint: #0E261D;
+  --rs-sage: #7DA087;
+  --rs-sage-soft: #6B8E70;
+
+  /* Surfaces (Midnight Forest) */
+  --rs-bg: #0B1D16;
+  --rs-surface: rgba(14, 38, 29, 0.88);
+  --rs-surface-solid: #0E261D;
+  --rs-surface-muted: #133528;
+  --rs-surface-hover: #174131;
+  --rs-sidebar: #0B2D20;
+  --rs-sidebar-border: #174D38;
+  --rs-border: rgba(209, 234, 222, 0.16);
+  --rs-border-strong: rgba(34, 197, 126, 0.35);
+
+  /* Text */
+  --rs-text: #EAF5EE;
+  --rs-text-secondary: #B6D5C3;
+  --rs-text-muted: #7DA087;
+  --rs-text-inverse: #0B1D16;
+
+  /* Map & Inputs */
+  --rs-input-bg: #0B1D16;
+  --rs-map-bg: #0B1D16;
+  --rs-popup-bg: #0E261D;
+  --rs-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.55);
+
+  /* Semantic Hazard Severity */
+  --rs-critical: #F87171;
+  --rs-critical-bg: rgba(220, 38, 38, 0.18);
+  --rs-high: #FB923C;
+  --rs-high-bg: rgba(217, 119, 6, 0.18);
+  --rs-medium: #FACC15;
+  --rs-medium-bg: rgba(234, 179, 8, 0.18);
+  --rs-safe: #34D399;
+  --rs-safe-bg: rgba(16, 122, 75, 0.25);
+  --rs-info: #60A5FA;
+  --rs-info-bg: rgba(37, 99, 235, 0.18);
+}
+
 @layer base {
   html,
-  body,
+  body {
+    min-height: 100%;
+    background-color: var(--rs-bg);
+    color: var(--rs-text);
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
   #root {
     min-height: 100%;
-    background-color: #FFF1F5;
-    color: #193B56;
+    background-color: transparent;
+    color: var(--rs-text);
   }
 
   ::-webkit-scrollbar {
@@ -19,65 +126,76 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: #F5F9FC;
+    background: var(--rs-bg);
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #277DA1;
+    background: var(--rs-sage);
     border-radius: 9999px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #173B57;
+    background: var(--rs-emerald);
   }
 }
 
 .leaflet-container {
-  background: #EAF3F8;
+  background: var(--rs-map-bg);
   font-family: 'Inter', system-ui, sans-serif;
   border-radius: 1rem;
 }
 
 .leaflet-popup-content-wrapper {
-  background: #FFFFFF;
-  color: #173B57;
-  border: 1px solid #DCE6ED;
+  background: var(--rs-popup-bg);
+  color: var(--rs-text);
+  border: 1px solid var(--rs-border-strong);
   border-radius: 14px;
-  box-shadow: 0 18px 36px -12px rgba(23, 59, 87, 0.18);
+  box-shadow: var(--rs-shadow);
 }
 
 .leaflet-popup-tip {
-  background: #FFFFFF;
-  border: 1px solid #DCE6ED;
+  background: var(--rs-popup-bg);
+  border: 1px solid var(--rs-border-strong);
 }
 
 .leaflet-popup-close-button {
-  color: #277DA1 !important;
+  color: var(--rs-text-secondary) !important;
 }
 
 .leaflet-control-zoom a {
-  background-color: #FFFFFF !important;
-  color: #173B57 !important;
-  border-color: #DCE6ED !important;
+  background-color: var(--rs-surface-solid) !important;
+  color: var(--rs-text) !important;
+  border-color: var(--rs-border) !important;
 }
 
 .leaflet-control-zoom a:hover {
-  background-color: #F5F9FC !important;
-  color: #277DA1 !important;
+  background-color: var(--rs-surface-hover) !important;
+  color: var(--rs-emerald) !important;
 }
 
 .leaflet-control-attribution {
-  background: rgba(255, 255, 255, 0.94) !important;
-  color: #526779 !important;
+  background: var(--rs-surface) !important;
+  color: var(--rs-text-secondary) !important;
   font-size: 10px !important;
 }
 
 .leaflet-control-attribution a {
-  color: #277DA1 !important;
+  color: var(--rs-emerald) !important;
 }
 
-.osm-dark-filter .leaflet-tile-pane {
-  filter: saturate(0.95) brightness(1.02) contrast(0.98);
+.eco-map-light .leaflet-tile-pane {
+  filter: saturate(1.08) contrast(1.02) brightness(0.99);
+}
+
+.eco-map-dark .leaflet-tile-pane {
+  filter: invert(92%) hue-rotate(148deg) brightness(0.86) contrast(0.96) saturate(0.85);
+}
+
+.leaflet-control-zoom {
+  border: none !important;
+  box-shadow: var(--rs-shadow) !important;
+  border-radius: 12px !important;
+  overflow: hidden;
 }
 
 .RouteShield-marker {
@@ -92,18 +210,46 @@
 
 @layer components {
   .rg-card {
-    @apply bg-[#FFFFFF] border border-[#F3C6D5] rounded-2xl shadow-sm transition-shadow duration-200;
+    background-color: var(--rs-surface);
+    border: 1px solid var(--rs-border);
+    box-shadow: var(--rs-shadow);
+    @apply backdrop-blur-md rounded-2xl transition-colors duration-200;
   }
 
   .rg-input {
-    @apply w-full bg-[#FFFFFF] border border-[#F3C6D5] rounded-xl px-3.5 py-2.5 text-sm text-[#193B56] placeholder-[#526779] focus:outline-none focus:border-[#D96B91] focus:ring-2 focus:ring-[#D96B91]/20 transition-all;
+    background-color: var(--rs-input-bg);
+    border: 1px solid var(--rs-border);
+    color: var(--rs-text);
+    @apply w-full rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 transition-all;
+  }
+
+  .rg-input::placeholder {
+    color: var(--rs-text-muted);
+  }
+
+  .rg-input:focus {
+    border-color: #107A4B;
+    box-shadow: 0 0 0 3px rgba(16, 122, 75, 0.20);
   }
 
   .rg-btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-[#193B56] px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-[#132D42] disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-150;
+    background-color: #107A4B;
+    color: #FFFFFF;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold shadow-sm hover:bg-[#0E6940] disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-150;
   }
 
   .rg-btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-[#FFFFFF] border border-[#F3C6D5] px-4 py-2.5 text-sm font-medium text-[#193B56] shadow-sm hover:bg-[#FFF7F9] hover:border-[#D96B91] disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-150;
+    background-color: var(--rs-surface-muted);
+    border: 1px solid var(--rs-border);
+    color: var(--rs-text);
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium shadow-sm hover:bg-[var(--rs-surface-hover)] hover:border-[#107A4B] disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-150;
+  }
+
+  .rs-accent-text {
+    color: #107A4B;
+  }
+
+  :root[data-appearance='dark'] .rs-accent-text {
+    color: #34D399;
   }
 }
